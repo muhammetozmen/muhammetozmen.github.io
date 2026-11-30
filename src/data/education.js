@@ -1,5 +1,6 @@
 // Eğitim kartları. Yeni okul/kurs: diziye kayıt ekle. Kaynak: eski site about.md "Eğitim" satırı.
 import logo from "../images/placeholders/logo.svg"
+import isteLogo from "../images/institutions/iste-logo.png"
 
 export const education = [
   {
@@ -9,8 +10,8 @@ export const education = [
       tr: "Bilgisayar Mühendisliği, Lisans (Ekim 2021 – Ağustos 2025)",
       en: "B.Sc. in Computer Engineering (October 2021 – August 2025)",
     },
-    imageSrc: logo, // PLACEHOLDER: üniversite logosu
-    workImg: logo, // PLACEHOLDER: modal görseli
+    imageSrc: isteLogo,
+    workImg: isteLogo,
     url: "/projects/taret/",
     description: [
       { tr: "GNO: 3,30 / 4,00", en: "GPA: 3.30 / 4.00" },

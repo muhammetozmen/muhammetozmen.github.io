@@ -380,36 +380,29 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
   display: none !important;
 }
 
-// Kart ızgaraları: ortalanmış sarmalama. CSS grid'in son satırı sola yaslanır; flex-wrap + center ile son satır da ortalanır.
+// Kart ızgaraları: ortalanmış, 2 sütunlu geniş kartlar (referans: NVIDIA bölümü). Son satır da ortalanır.
 .projects-grid,
 .education-wrapper .grid,
-.publications-wrapper .grid,
-.hero-project-case-grid,
-.hero-project-gallery-grid {
+.publications-wrapper .grid {
   display: flex !important;
   flex-wrap: wrap;
   justify-content: center;
   grid-template-columns: none !important;
-  gap: 16px;
+  gap: 20px;
 
   > * {
-    width: calc((100% - 32px) / 3);
+    width: calc((100% - 20px) / 2);
   }
 
-  @media (max-width: 900px) {
-    > * {
-      width: calc((100% - 16px) / 2);
-    }
-  }
-
-  @media (max-width: 600px) {
+  @media (max-width: 760px) {
     > * {
       width: 100%;
-      max-width: 420px;
+      max-width: 520px;
     }
   }
 }
 
+// Yetenek kartları: 4 sütun, ortalı.
 .skills-wrapper .grid {
   display: flex !important;
   flex-wrap: wrap;
@@ -431,9 +424,7 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
 // Mobilde görseller küçülür (yükseklik sınırı); kart genişliği yukarıda.
 @media (max-width: 600px) {
   .project-media,
-  .hero-project-featured-media,
-  .hero-project-case-media,
-  .hero-project-gallery-media {
+  .hero-project-featured-media {
     aspect-ratio: 16 / 9 !important;
     max-height: 180px;
     height: auto !important;

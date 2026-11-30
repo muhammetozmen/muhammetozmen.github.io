@@ -42,10 +42,6 @@ export const headerParagraph = {
 export const openToWork = true
 export const contactSubHeading = { tr: "Yeni fırsatlara açığım", en: "Open to work" }
 export const contactEmail = "ozmen.muhammet@outlook.com"
-export const personalNote = {
-  tr: "Boş vakitlerimde video oyunu oynar, film izler ve çizim yaparım.",
-  en: "In my free time I play video games, watch films and draw.",
-}
 
 export const cv = {
   tr: "/assets/documents/cv-tr.pdf",

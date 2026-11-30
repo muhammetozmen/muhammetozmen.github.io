@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React from "react"
 import Fade from "./animations/Fade"
 import ViewportVideo from "./atoms/ViewportVideo"
 import { useLanguage } from "../contexts/LanguageContext"
@@ -18,7 +18,6 @@ const Media = ({ src, alt }) =>
 
 const HeroProject = ({ project }) => {
   const { language } = useLanguage()
-  const [showAll, setShowAll] = useState(false)
   const { hero } = project
   const title = getText(project.title, language)
 
@@ -67,52 +66,6 @@ const HeroProject = ({ project }) => {
             </div>
           </Fade>
 
-          <div className="hero-project-case-grid">
-            {hero.highlights.map((item, i) => (
-              <Fade bottom distance="20px" key={i}>
-                <article className="hero-project-case-card">
-                  {item.image && (
-                    <div className="hero-project-case-media">
-                      <img src={item.image} alt="" className="hero-project-media-element" loading="lazy" />
-                    </div>
-                  )}
-                  <div className="hero-project-case-body">
-                    <h3>{getText(item.title, language)}</h3>
-                    <p>{getText(item.text, language)}</p>
-                  </div>
-                </article>
-              </Fade>
-            ))}
-          </div>
-
-          <div className="hero-project-gallery-toggle-wrap">
-            <button
-              type="button"
-              className="hero-project-gallery-toggle"
-              aria-expanded={showAll}
-              aria-controls="hero-project-full-gallery"
-              onClick={() => setShowAll((prev) => !prev)}
-            >
-              {showAll
-                ? getText(buttons.showFewerImages, language)
-                : `${getText(buttons.viewAllImages, language)} (${hero.gallery.length})`}
-            </button>
-          </div>
-
-          {showAll && (
-            <div id="hero-project-full-gallery" className="hero-project-gallery-grid">
-              {hero.gallery.map((item) => (
-                <article className="hero-project-gallery-card" key={item.src}>
-                  <div className="hero-project-gallery-media">
-                    <Media src={item.src} alt={getText(item.alt, language)} />
-                  </div>
-                  <div className="hero-project-gallery-body">
-                    <p>{getText(item.alt, language)}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </div>
