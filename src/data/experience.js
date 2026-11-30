@@ -1,5 +1,6 @@
 // Deneyim kartları (ana sayfa "Projeler ve Deneyim" + /portfolio/ "Deneyim"). Yeni iş/staj: diziye kayıt ekle (en yeni üstte).
 // Kaynak: eski site _portfolio/experience.md. Her madde { tr, en } veya { tr, en, url } (url varsa madde link olur).
+import { resolveAsset } from "../utils/i18n"
 import bahcesehirKapak from "../images/institutions/bahcesehir-ugur-okullari-kapak.jpg"
 import wintonBanner from "../images/institutions/winton-yazilim-banner.jpg"
 
@@ -12,7 +13,7 @@ export const experience = [
       tr: "Mikrodenetleyici, sensör ve motor kontrolü içeren uygulamalı robotik kodlama eğitimleri veriyorum.",
       en: "I teach hands-on robotics coding covering microcontrollers, sensors and motor control.",
     },
-    imageSrc: bahcesehirKapak,
+    imageSrc: resolveAsset(bahcesehirKapak),
     description: [
       {
         tr: "Mikrodenetleyici, sensör ve motor kontrolü içeren uygulamalı robotik kodlama eğitimleri veriyorum.",
@@ -32,7 +33,7 @@ export const experience = [
       tr: "NVIDIA Jetson Nano üzerinde headless Linux sistemi kurdum. OpenCV tabanlı görüntü işleme ve donanım kontrolünü C++ ile yazdığım uygulamaya entegre ettim.",
       en: "Set up a headless Linux system on NVIDIA Jetson Nano and integrated OpenCV-based image processing and hardware control into a C++ application.",
     },
-    imageSrc: wintonBanner,
+    imageSrc: resolveAsset(wintonBanner),
     description: [
       {
         tr: "NVIDIA Jetson Nano üzerinde headless Linux sistemi kurdum. OpenCV tabanlı görüntü işleme ve donanım kontrolünü C++ ile yazdığım uygulamaya entegre ettim.",
@@ -57,7 +58,7 @@ export const experience = [
       tr: "LLM destekli akıllı ev prototipinde ESP8266 ile Raspberry Pi arasındaki haberleşme mimarisini tasarladım.",
       en: "Designed the communication architecture between ESP8266 and Raspberry Pi for an LLM-powered smart home prototype.",
     },
-    imageSrc: wintonBanner,
+    imageSrc: resolveAsset(wintonBanner),
     description: [
       {
         tr: "LLM destekli akıllı ev prototipinde ESP8266 ile Raspberry Pi arasındaki haberleşme mimarisini tasarladım.",
