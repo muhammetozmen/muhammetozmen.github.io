@@ -53,6 +53,7 @@ export const modal = {
 export const labels = {
   result: { tr: "Sonuç", en: "Result" },
   aiNote: {
+    tr: "Bu sayfa yapay zekâ ile İngilizceye çevrildi. Orijinali Türkçedir.",
     en: "This page was translated into English by AI. The original is in Turkish.",
   },
   search: { tr: "Ara:", en: "Search:" },

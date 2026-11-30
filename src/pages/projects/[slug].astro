@@ -1,0 +1,37 @@
+---
+// Proje detay sayfası. Özet (summary) burada BASILMAZ (yalnızca kartlarda görünür); meta description olarak kullanılır.
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import BilingualText from "../../components/atoms/BilingualText.astro"
+import AiNote from "../../components/AiNote.astro"
+import { getCollection, render } from "astro:content"
+import { labels, buttons } from "../../data/i18n"
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects")
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }))
+}
+
+const { project } = Astro.props
+const { Content } = await render(project)
+const d = project.data
+---
+
+<BaseLayout title={d.title} description={d.summary} pathname={`/projects/${project.id}/`}>
+  <section class="section" aria-labelledby="project-heading">
+    <div class="container entry">
+      <h1 id="project-heading"><BilingualText text={d.title} /></h1>
+      <p class="entry-meta">{d.tags.join(" · ")}</p>
+      <AiNote translated={d.ai_translated} />
+      {d.result && (
+        <p class="result"><strong><BilingualText text={labels.result} />:</strong> <BilingualText text={d.result} /></p>
+      )}
+      <div class="entry-links">
+        {d.github && <a class="project-link-btn" href={d.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+        {d.demo && <a class="project-link-btn" href={d.demo} target="_blank" rel="noopener noreferrer">Demo</a>}
+      </div>
+      <article class="entry-content">
+        <Content />
+      </article>
+    </div>
+  </section>
+</BaseLayout>

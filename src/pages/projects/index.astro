@@ -1,0 +1,35 @@
+---
+// Projeler listesi. Tüm projeler, en yeni üstte. Kart özeti (summary) burada görünür.
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import BilingualText from "../../components/atoms/BilingualText.astro"
+import EntryCard from "../../components/EntryCard.astro"
+import { nav, buttons } from "../../data/i18n"
+import { getProjects, projectUrl } from "../../utils/content"
+
+const projects = await getProjects()
+---
+
+<BaseLayout title={nav.projects} description={{ tr: "Yaptığım yazılım ve donanım projeleri.", en: "Software and hardware projects I have built." }} pathname="/projects/">
+  <section class="section" aria-labelledby="projects-page-heading">
+    <div class="container">
+      <h1 id="projects-page-heading" class="fade-in-section"><BilingualText text={nav.projects} /></h1>
+      <div class="project-wrapper">
+        <div class="projects-grid">
+          {projects.map((p) => (
+            <div class="fade-in-section">
+              <EntryCard
+                href={projectUrl(p)}
+                title={p.data.title}
+                summary={p.data.summary}
+                image={p.data.image}
+                tag={p.data.tags[0]}
+                subtitle={p.data.tags.slice(1, 4).join(" · ")}
+                buttons={[{ label: buttons.explore, href: projectUrl(p) }]}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

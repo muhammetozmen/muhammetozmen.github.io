@@ -1,0 +1,45 @@
+---
+// Portfolyo: Deneyim (React), yarışmalar/topluluk (koleksiyon, order sırası) ve Belgeler (sertifikalar).
+import BaseLayout from "../layouts/BaseLayout.astro"
+import BilingualText from "../components/atoms/BilingualText.astro"
+import Experience from "../components/Experience.jsx"
+import Certificates from "../components/Certificates.astro"
+import { getCollection, render } from "astro:content"
+import { nav } from "../data/i18n"
+
+const groups = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order)
+const rendered = await Promise.all(groups.map(async (g) => ({ g, Content: (await render(g)).Content })))
+const documentsTitle = { tr: "Belgeler", en: "Documents" }
+---
+
+<BaseLayout title={nav.portfolio} description={{ tr: "Çalışma deneyimim, yarışmalar, topluluk görevlerim ve belgelerim.", en: "My work experience, competitions, community roles and documents." }} pathname="/portfolio/">
+  <section class="section" aria-labelledby="portfolio-heading">
+    <div class="container entry">
+      <h1 id="portfolio-heading" class="sr-only"><BilingualText text={nav.portfolio} /></h1>
+      <p class="jump">
+        <a href="#experience"><BilingualText text={{ tr: "Deneyim", en: "Experience" }} /></a> ·
+        {rendered.map(({ g }) => (
+          <><a href={`#${g.id}`}><BilingualText text={g.data.title} /></a> · </>
+        ))}
+        <a href="#documents"><BilingualText text={documentsTitle} /></a>
+      </p>
+
+      <details class="group" id="experience" open>
+        <summary><h2><BilingualText text={{ tr: "Deneyim", en: "Experience" }} /></h2></summary>
+        <Experience client:visible />
+      </details>
+
+      {rendered.map(({ g, Content }) => (
+        <details class="group" id={g.id} open>
+          <summary><h2><BilingualText text={g.data.title} /></h2></summary>
+          <div class="entry-content"><Content /></div>
+        </details>
+      ))}
+
+      <details class="group" id="documents" open>
+        <summary><h2><BilingualText text={documentsTitle} /></h2></summary>
+        <Certificates showHeading={false} id="certificates" />
+      </details>
+    </div>
+  </section>
+</BaseLayout>

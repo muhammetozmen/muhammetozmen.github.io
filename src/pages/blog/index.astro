@@ -1,0 +1,61 @@
+---
+// Blog listesi + arama. Arama dizini (#post-index) build'de gömülür; filtreleme scripts/search.js'te.
+import BaseLayout from "../../layouts/BaseLayout.astro"
+import BilingualText from "../../components/atoms/BilingualText.astro"
+import EntryCard from "../../components/EntryCard.astro"
+import { nav, buttons, labels } from "../../data/i18n"
+import { postCategories } from "../../data/postCategories"
+import { getPosts, postUrl, formatDate } from "../../utils/content"
+import { getText } from "../../utils/i18n"
+
+const posts = await getPosts()
+// Arama metni: gövdenin TR ve EN bloklarından HTML etiketleri silinmiş hali.
+const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+const index = posts.map((p) => {
+  const [tr = "", en = ""] = p.body.split('<div lang="en"')
+  return {
+    url: postUrl(p),
+    title: p.data.title,
+    keywords: p.data.keywords,
+    text: { tr: plain(tr), en: plain(en) },
+  }
+})
+---
+
+<BaseLayout title={nav.blog} description={{ tr: "Teknik ve genel yazılar.", en: "Technical and general posts." }} pathname="/blog/">
+  <section class="section" aria-labelledby="blog-heading">
+    <div class="container">
+      <h1 id="blog-heading" class="fade-in-section"><BilingualText text={nav.blog} /></h1>
+      <form class="search" role="search" onsubmit="return false">
+        <label for="post-search"><BilingualText text={labels.search} /></label>
+        <input type="search" id="post-search" autocomplete="off" />
+      </form>
+      <script type="application/json" id="post-index" set:html={JSON.stringify(index)} />
+      {postCategories.map((cat) => {
+        const list = posts.filter((p) => p.data.category === cat.key)
+        return list.length > 0 && (
+          <section class="postcat">
+            <h2><BilingualText text={cat.label} /></h2>
+            <div class="projects-grid">
+              {list.map((p) => (
+                <div class="fade-in-section">
+                  <EntryCard
+                    href={postUrl(p)}
+                    title={p.data.title}
+                    summary={p.data.summary}
+                    image={p.data.image}
+                    tag={getText(cat.label, "tr")}
+                    subtitle={formatDate(p.data.date)}
+                    buttons={[{ label: buttons.readPost, href: postUrl(p) }]}
+                    attrs={{ "data-url": postUrl(p) }}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      })}
+      <p id="no-results" class="note" hidden><BilingualText text={labels.noResults} /></p>
+    </div>
+  </section>
+</BaseLayout>

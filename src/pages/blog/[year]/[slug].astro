@@ -1,0 +1,42 @@
+---
+// Yazı detay sayfası. Özet (summary) BASILMAZ; meta description olarak kullanılır.
+import BaseLayout from "../../../layouts/BaseLayout.astro"
+import BilingualText from "../../../components/atoms/BilingualText.astro"
+import AiNote from "../../../components/AiNote.astro"
+import { getCollection, render } from "astro:content"
+import { postSlug, postUrl, formatDate } from "../../../utils/content"
+import { SITE_URL } from "../../../data/site"
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog")
+  return posts.map((p) => ({
+    params: { year: String(p.data.date.getUTCFullYear()), slug: postSlug(p) },
+    props: { post: p },
+  }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+const d = post.data
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: d.title.tr,
+  datePublished: d.date.toISOString(),
+  author: { "@type": "Person", name: "Muhammet Özmen" },
+  url: `${SITE_URL}${postUrl(post)}`,
+}
+---
+
+<BaseLayout title={d.title} description={d.summary} pathname={postUrl(post)} jsonLd={jsonLd}>
+  <section class="section" aria-labelledby="post-heading">
+    <div class="container entry">
+      <h1 id="post-heading"><BilingualText text={d.title} /></h1>
+      <p class="entry-meta">{formatDate(d.date)}</p>
+      <AiNote translated={d.ai_translated} />
+      <article class="entry-content">
+        <Content />
+      </article>
+    </div>
+  </section>
+</BaseLayout>

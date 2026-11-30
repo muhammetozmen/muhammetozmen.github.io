@@ -47,4 +47,10 @@ const portfolio = defineCollection({
   schema: z.object({ title: bi, order: z.number() }),
 })
 
-export const collections = { projects, blog, portfolio }
+// Tek seferlik sayfalar (ör. Hakkımda). Dosya: src/content/pages/<slug>.md
+const pages = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/pages" }),
+  schema: z.object({ title: bi, description: bi }),
+})
+
+export const collections = { projects, blog, portfolio, pages }

@@ -1,0 +1,12 @@
+---
+// Belgeler sayfası: sertifikalar.
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Certificates from "../components/Certificates.astro"
+import { nav } from "../data/i18n"
+import BilingualText from "../components/atoms/BilingualText.astro"
+---
+
+<BaseLayout title={nav.documents} description={{ tr: "Sertifikalarım ve belgelerim.", en: "My certificates and documents." }} pathname="/documents/">
+  <section class="section"><div class="container"><h1 class="sr-only"><BilingualText text={nav.documents} /></h1></div></section>
+  <Certificates />
+</BaseLayout>

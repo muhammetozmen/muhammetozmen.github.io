@@ -1,0 +1,27 @@
+// Hakkımda: portre (tema başına bir görsel) ve bilgi listesi.
+.about {
+  .portrait {
+    float: right;
+    width: 180px;
+    margin: 0 0 1rem 1.5rem;
+    border-radius: 16px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.6rem 1.2rem;
+    margin-top: 1.5rem;
+
+    dt { font-weight: 700; color: var(--text-primary); }
+    dd { margin: 0; color: var(--text-secondary); }
+  }
+}
+
+// Tema seçimine göre portre: açık temada me-light, koyuda me-dark.
+[data-theme="dark"] .about .when-light { display: none; }
+:root:not([data-theme="dark"]) .about .when-dark { display: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}

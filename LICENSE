@@ -1,0 +1,31 @@
+Copyright (c) 2020-2026 Muhammet Özmen
+
+Bu depo iki tür materyal içerir, farklı lisanslı.
+
+================================================================================
+1. Kişisel içerik: Tüm hakları saklıdır
+================================================================================
+
+Aşağıdakiler kişisel içeriktir ve MIT lisansı kapsamında DEĞİLDİR:
+  - Muhammet Özmen'e ait fotoğraflar, videolar ve görseller (public/assets/img/, public/assets/documents/ dahil);
+  - Özgeçmiş ve CV dosyaları (public/assets/documents/);
+  - src/content/ ve src/data/ içindeki tüm yazılar: biyografi, deneyim, eğitim, proje, yazı ve sertifika açıklamaları, her dilde;
+  - Muhammet Özmen'in adı, benzerliği ve kişisel markası.
+
+Bu içeriklere izin verilmeden kopyalama, çoğaltma, değiştirme, dağıtma, herkese açık gösterme, türev eser üretme
+veya yapay zekâ/makine öğrenmesi modellerini eğitmek için kullanma hakkı yoktur. Siteyi görüntülemek ve bağlantısını
+paylaşmak serbesttir. Bu depodan kendi sitenizi oluşturuyorsanız kişisel içeriği kendi içeriğinizle değiştirin.
+
+================================================================================
+2. Kaynak kodu: MIT Lisansı
+================================================================================
+
+Web sitesinin kaynak kodu (Astro/JSX/HTML yapısı, JavaScript, stiller, yapılandırma, testler ve derleme betikleri),
+yukarıdaki kişisel içerik hariç, MIT Lisansı ile lisanslanmıştır. Kodun bir bölümü Ji Yuan (Steven) Feng'in
+MIT lisanslı deposundan (https://github.com/stevenf7/stevenf7.github.io) uyarlanmıştır; o telif satırı korunur.
+
+Copyright (c) 2020-2026 Ji Yuan (Steven) Feng
+
+MIT License metni: izin verilir, ücretsiz olarak, bu yazılımın kopyasını elde eden herkese, yazılımı kullanma, kopyalama,
+değiştirme, birleştirme, yayımlama, dağıtma, alt lisanslama ve/veya satma hakkı tanınır; yukarıdaki telif satırı ve bu izin
+notu tüm kopya ve önemli bölümlerde yer almalıdır. Yazılım "olduğu gibi" sunulur; açık veya zımni hiçbir garanti yoktur.
