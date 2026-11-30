@@ -1,0 +1,39 @@
+---
+// İletişim bölümü + telif satırı. Veriler: src/data/site.js (e-posta, sosyal linkler, openToWork, personalNote).
+import "../styles/footer.scss"
+import BilingualText from "./atoms/BilingualText.astro"
+import { sections, footer } from "../data/i18n"
+import { name, social, contactEmail, contactSubHeading, openToWork, personalNote } from "../data/site"
+import { resolveAsset } from "../utils/i18n"
+
+// shortcut: ilk yıl sabit, eski sitenin başlangıcı bilinmiyor; kullanıcı doğru yılı yazsın
+const startYear = 2025
+---
+
+<footer class="section" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="footer-container">
+      <h2 id="contact-heading" class="fade-in-section"><BilingualText text={sections.contact} /></h2>
+      {openToWork && (
+        <p class="contact-subheading fade-in-section" style="--fade-delay: 0.1s">
+          <BilingualText text={contactSubHeading} />
+        </p>
+      )}
+      <p class="personal-note fade-in-section" style="--fade-delay: 0.2s">
+        <BilingualText text={personalNote} />
+      </p>
+      <a class="email-link fade-in-section" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+      <div class="social-icons fade-in-section">
+        {social.map((s) => (
+          <a href={s.url} target={s.url.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" aria-label={s.label}>
+            <img src={resolveAsset(s.img)} alt="" aria-hidden="true" loading="lazy" />
+          </a>
+        ))}
+      </div>
+      <p class="footer-copyright">
+        © {startYear}–{new Date().getFullYear()} <BilingualText text={name} />. <BilingualText text={footer.rights} /> ·
+        <a href="/feed.xml"><BilingualText text={footer.rss} /></a>
+      </p>
+    </div>
+  </div>
+</footer>

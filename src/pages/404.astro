@@ -1,0 +1,21 @@
+---
+// 404 sayfası. Metin eski sitedeki pages/404.md ile aynı.
+import BaseLayout from "../layouts/BaseLayout.astro"
+import BilingualText from "../components/atoms/BilingualText.astro"
+import { nav } from "../data/i18n"
+import "../styles/404.scss"
+
+const title = { tr: "Sayfa bulunamadı", en: "Page not found" }
+---
+
+<BaseLayout {title} description={{ tr: "Aradığınız sayfa bulunamadı.", en: "The page you are looking for was not found." }} pathname="/404/" noindex>
+  <section class="section" aria-labelledby="not-found-heading">
+    <div class="container" style="text-align: center; gap: 1rem">
+      <h1 id="not-found-heading"><BilingualText text={title} /></h1>
+      <p>
+        <BilingualText text={{ tr: "Aradığınız sayfa bulunamadı.", en: "The page you are looking for was not found." }} />
+      </p>
+      <a href="/" class="primary-btn"><BilingualText text={nav.home} /></a>
+    </div>
+  </section>
+</BaseLayout>

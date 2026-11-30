@@ -1,0 +1,102 @@
+#contact {
+  h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.6rem;
+  }
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 1rem auto 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+
+  .contact-subheading {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--text-secondary, #364152);
+  }
+
+  .personal-note {
+    max-width: 62ch;
+    margin: 0.25rem auto 0;
+    text-align: center;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--text-muted, #475467);
+  }
+
+  .email-link {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary, #16202a);
+    margin: 0.5rem 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--accent-blue, #2563eb);
+    }
+  }
+
+  .social-icons {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    a {
+      display: inline-flex;
+      padding: 6px;
+      border-radius: 10px;
+    }
+
+    img {
+      height: 1.75rem;
+      width: auto;
+      transition: transform 0.2s ease, filter 0.2s ease;
+
+      &:hover {
+        transform: scale(1.12);
+      }
+    }
+  }
+
+  > span {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: var(--text-muted, #475467);
+
+    a {
+      color: var(--text-primary, #16202a);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .footer-copyright {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--text-muted, #475467);
+  }
+}
+
+[data-theme="dark"] {
+  .footer-container .social-icons a[aria-label="GitHub"] img,
+  .footer-container .social-icons a[href*="github.com"] img,
+  .footer-container .social-icons img[alt="GitHub"],
+  .footer-container .social-icons img[src*="github"] {
+    filter: brightness(0) invert(1);
+  }
+}

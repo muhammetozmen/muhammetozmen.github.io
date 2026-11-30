@@ -1,0 +1,67 @@
+---
+// Tüm sayfaların iskeleti: head (SEO, tema/dil ön-yükleme), navbar, arka plan, içerik ve footer.
+import "bootstrap/dist/css/bootstrap.min.css"
+import "../styles/mains.scss"
+import Navbar from "../components/Navbar.jsx"
+import BackgroundIcons from "../components/BackgroundIcons.jsx"
+import BilingualText from "../components/atoms/BilingualText.astro"
+import Footer from "../components/Footer.astro"
+import Seo from "../components/Seo.astro"
+import { getText } from "../utils/i18n"
+import { nav } from "../data/i18n"
+
+// title/description: { tr, en }. jsonLd: isteğe bağlı nesne (BlogPosting vb.).
+const { title, description, pathname = "/", image, noindex, jsonLd, keywords } = Astro.props
+const titles = { tr: getText(title, "tr"), en: getText(title, "en") }
+---
+
+<!doctype html>
+<html lang="tr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ titles }}>
+      // Sayfa çizilmeden önce tema ve dil belirlenir (yanlış tema/dil bir an bile görünmesin).
+      var root = document.documentElement
+      try {
+        var theme = localStorage.getItem("theme")
+        if (theme !== "dark" && theme !== "light") {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        }
+        root.setAttribute("data-theme", theme)
+      } catch (e) {}
+      var lang = new URLSearchParams(window.location.search).get("lang")
+      try {
+        if (lang !== "tr" && lang !== "en") lang = localStorage.getItem("lang")
+      } catch (e) {}
+      if (lang !== "tr" && lang !== "en") lang = (navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en"
+      root.lang = lang
+      root.classList.add("js")
+      var applyTitle = function () {
+        document.title = titles[root.lang] || titles.tr
+      }
+      applyTitle()
+      window.addEventListener("languagechange", applyTitle)
+    </script>
+    <Seo {title} {description} {pathname} {image} {noindex} {jsonLd} {keywords} />
+    <meta name="theme-color" content="#16202a" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+  </head>
+  <body>
+    <div class="layout-container">
+      <a class="skip-link" href="#main-content"><BilingualText text={nav.skipToContent} /></a>
+      <BackgroundIcons client:idle />
+      <div class="content-wrapper">
+        <Navbar client:load pathname={pathname} />
+        <main id="main-content" tabindex="-1">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    </div>
+    <script>
+      import "../scripts/enhancements.js"
+    </script>
+  </body>
+</html>

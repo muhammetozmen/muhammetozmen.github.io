@@ -1,0 +1,27 @@
+---
+// CV sayfası: dile göre ilgili PDF gömülür (gizlenen dilin iframe'i CSS ile gizlenir).
+import "../styles/resume.scss"
+import BaseLayout from "../layouts/BaseLayout.astro"
+import BilingualText from "../components/atoms/BilingualText.astro"
+import { nav, buttons } from "../data/i18n"
+import { cv } from "../data/site"
+import { getText } from "../utils/i18n"
+---
+
+<BaseLayout
+  title={{ tr: "CV | Muhammet Özmen", en: "Resume | Muhammet Özmen" }}
+  description={{ tr: "Muhammet Özmen özgeçmişi (CV).", en: "Muhammet Özmen's resume." }}
+  pathname="/resume/"
+>
+  <section class="section" id="resume" aria-labelledby="resume-heading">
+    <div class="container">
+      <h1 id="resume-heading" class="fade-in-section"><BilingualText text={nav.resume} /></h1>
+      {(["tr", "en"] as const).map((lang) => (
+        <div lang={lang}>
+          <iframe src={cv[lang]} class="Resume fade-in-section" title={getText(nav.resume, lang)} loading="lazy"></iframe>
+          <p><a href={cv[lang]} target="_blank" rel="noopener noreferrer">{getText(buttons.openPdf, lang)}</a></p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

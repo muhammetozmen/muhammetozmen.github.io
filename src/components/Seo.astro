@@ -1,0 +1,36 @@
+---
+// <head> meta etiketleri: description, keywords, canonical, hreflang, Open Graph, Twitter, JSON-LD.
+// JSON-LD'ye yalnızca sayfada gerçekten olan bilgi girer (arama motorları sahte yapılandırılmış veriyi cezalandırır).
+import { getText } from "../utils/i18n"
+import { SITE_URL, seo } from "../data/site"
+
+const { title, description, pathname = "/", image, noindex = false, jsonLd, keywords } = Astro.props
+
+const canonical = `${SITE_URL}${pathname}`
+const titleTr = getText(title, "tr")
+const descTr = getText(description, "tr")
+const imageUrl = new URL(image || seo.defaultImage, SITE_URL).href
+---
+
+<title>{titleTr}</title>
+<meta name="description" content={descTr} />
+<meta name="keywords" content={keywords || seo.keywords} />
+<meta name="author" content="Muhammet Özmen" />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="tr" href={canonical} />
+<link rel="alternate" hreflang="en" href={`${canonical}?lang=en`} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
+<link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.xml" />
+<meta property="og:title" content={titleTr} />
+<meta property="og:description" content={descTr} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:locale" content="tr_TR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:type" content={jsonLd?.["@type"] === "BlogPosting" ? "article" : "website"} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={titleTr} />
+<meta name="twitter:description" content={descTr} />
+<meta name="twitter:image" content={imageUrl} />
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

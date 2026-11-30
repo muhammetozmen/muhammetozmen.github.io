@@ -1,0 +1,18 @@
+---
+// İki dili de basar; görünürlüğü mains.scss'teki [lang] kuralı belirler.
+import { getText } from "../../utils/i18n"
+const { text } = Astro.props
+const tr = getText(text, "tr")
+const en = getText(text, "en")
+---
+
+{
+  tr === en ? (
+    tr
+  ) : (
+    <>
+      <span lang="tr">{tr}</span>
+      <span lang="en">{en}</span>
+    </>
+  )
+}

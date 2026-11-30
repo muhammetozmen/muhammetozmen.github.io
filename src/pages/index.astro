@@ -1,0 +1,46 @@
+---
+// Ana sayfa: Hero -> Öne Çıkan Proje -> Eğitim -> Sertifikalar -> Projeler ve Deneyim -> Son Paylaşımlar -> Yetenekler (-> Footer, layout'ta).
+import BaseLayout from "../layouts/BaseLayout.astro"
+import Header from "../components/Header.astro"
+import HeroProject from "../components/HeroProject.jsx"
+import Education from "../components/Education.jsx"
+import Certificates from "../components/Certificates.astro"
+import ProjectsSection from "../components/ProjectsSection.astro"
+import LatestPosts from "../components/LatestPosts.astro"
+import Skills from "../components/Skills.astro"
+import { seo, name, SITE_URL, social } from "../data/site"
+import { getProjects, getPosts, getHeroProject, projectUrl } from "../utils/content"
+
+const [projects, posts] = await Promise.all([getProjects(), getPosts()])
+const hero = getHeroProject(projects)
+
+// React adasına yalnızca düz JSON geçilir.
+const heroProps = {
+  url: projectUrl(hero),
+  title: hero.data.title,
+  summary: hero.data.summary,
+  image: hero.data.image,
+  tags: hero.data.tags,
+  year: String(hero.data.date.getUTCFullYear()),
+  github: hero.data.github,
+  hero: hero.data.hero,
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: name.tr, url: SITE_URL },
+    { "@type": "Person", name: name.tr, url: SITE_URL, sameAs: social.filter((s) => !s.url.startsWith("mailto:")).map((s) => s.url) },
+  ],
+}
+---
+
+<BaseLayout title={seo.title} description={seo.description} pathname="/" {jsonLd}>
+  <Header />
+  <HeroProject client:visible project={heroProps} />
+  <Education client:visible />
+  <Certificates />
+  <ProjectsSection {projects} heroId={hero.id} />
+  <LatestPosts {posts} />
+  <Skills />
+</BaseLayout>

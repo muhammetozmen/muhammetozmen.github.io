@@ -1,0 +1,49 @@
+.background-wallpaper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes slowRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wallpaper-icon {
+  position: absolute;
+  opacity: 0.22;
+  width: 88px;
+  height: 88px;
+  pointer-events: none;
+  animation: slowRotate 60s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .wallpaper-icon {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 576px) {
+  .wallpaper-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+[data-theme="dark"] {
+  .wallpaper-icon {
+    opacity: 0.16;
+    filter: brightness(0.95) contrast(1.05);
+  }
+}

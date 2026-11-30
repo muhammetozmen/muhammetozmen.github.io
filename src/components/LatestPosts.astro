@@ -1,0 +1,44 @@
+---
+// Ana sayfa "Son Paylaşımlar": son 3 yazı.
+import BilingualText from "./atoms/BilingualText.astro"
+import EntryCard from "./EntryCard.astro"
+import { sections, buttons, labels } from "../data/i18n"
+import { postUrl, formatDate } from "../utils/content"
+import { postCategories } from "../data/postCategories"
+import { getText } from "../utils/i18n"
+import "../styles/projects.scss"
+
+const { posts } = Astro.props
+const latest = posts.slice(0, 3)
+const categoryLabel = (key) => postCategories.find((c) => c.key === key)?.label
+---
+
+<section class="section" id="latest-posts" aria-labelledby="latest-posts-heading">
+  <div class="container">
+    <h2 id="latest-posts-heading" class="fade-in-section"><BilingualText text={sections.latestPosts} /></h2>
+    <div class="project-wrapper">
+      {latest.length === 0 ? (
+        <p><BilingualText text={labels.noPosts} /></p>
+      ) : (
+        <div class="projects-grid">
+          {latest.map((p) => (
+            <div class="fade-in-section">
+              <EntryCard
+                href={postUrl(p)}
+                title={p.data.title}
+                summary={p.data.summary}
+                image={p.data.image}
+                tag={getText(categoryLabel(p.data.category), "tr")}
+                subtitle={formatDate(p.data.date)}
+                buttons={[{ label: buttons.readPost, href: postUrl(p) }]}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+      <div class="projects-toggle-wrap">
+        <a class="projects-toggle-btn" href="/blog/"><BilingualText text={buttons.more} /> ››</a>
+      </div>
+    </div>
+  </div>
+</section>

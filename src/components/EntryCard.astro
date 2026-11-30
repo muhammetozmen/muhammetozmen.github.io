@@ -1,0 +1,27 @@
+---
+// Proje ve yazı kartı (REF .project-card tasarımı). Özet (summary) yalnızca burada görünür.
+// Props: href, title/summary ({tr,en}), image, tag (düz metin), subtitle (düz metin), buttons [{ label ({tr,en}|string), href, external }]
+import BilingualText from "./atoms/BilingualText.astro"
+import { buttons as ui } from "../data/i18n"
+
+const { href, title, summary, image, tag, subtitle, buttons = [], attrs = {} } = Astro.props
+---
+
+<article class="project-card" {...attrs}>
+  <a class="project-media" href={href} tabindex="-1" aria-hidden="true">
+    {image ? <img src={image} alt="" class="project-media-element" loading="lazy" /> : <div class="project-media-element" />}
+    {tag && <span class="project-tag">{tag}</span>}
+  </a>
+  <div class="project-body">
+    <h3><a href={href}><BilingualText text={title} /></a></h3>
+    {subtitle && <p class="project-subtitle">{subtitle}</p>}
+    <p class="project-description"><BilingualText text={summary} /></p>
+    <div class="project-links">
+      {buttons.map((b) => (
+        <a class="project-link-btn" href={b.href} target={b.external ? "_blank" : undefined} rel={b.external ? "noopener noreferrer" : undefined}>
+          <BilingualText text={b.label} />
+        </a>
+      ))}
+    </div>
+  </div>
+</article>

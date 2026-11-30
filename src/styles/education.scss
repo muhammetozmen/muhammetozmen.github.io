@@ -1,0 +1,29 @@
+.education-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0.75rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-gap: 16px;
+    width: 100%;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 900px) {
+  .education-wrapper .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .education-wrapper .grid {
+    grid-template-columns: 1fr;
+  }
+}

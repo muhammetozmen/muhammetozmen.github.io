@@ -1,0 +1,38 @@
+---
+// Sertifika kartları (REF'teki "Publications" tasarımı). Veri: src/data/certificates.js
+// showHeading={false}: portföy sayfasında bölüm başlığı <summary> içinde olduğundan başlık basılmaz.
+import "../styles/publications.scss"
+import BilingualText from "./atoms/BilingualText.astro"
+import { sections, buttons } from "../data/i18n"
+import { certificates } from "../data/certificates"
+import { getText } from "../utils/i18n"
+
+const { showHeading = true, id = "certificates" } = Astro.props
+const mediaGradient =
+  "var(--pub-media-bottom-gradient, linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(240, 248, 255, 0.5) 70%, rgba(240, 248, 255, 0.9) 85%, rgba(240, 248, 255, 1.0) 100%))"
+---
+
+<section class="section" {id} aria-label={getText(sections.certificates, "en")}>
+  <div class="container">
+    {showHeading && (
+      <h2 id={`${id}-heading`} class="fade-in-section"><BilingualText text={sections.certificates} /></h2>
+    )}
+    <div class="publications-wrapper">
+      <div class="grid">
+        {certificates.map((c) => (
+          <article class="publication-card fade-in-section">
+            <div class="background-media certificate-media" style={{ backgroundImage: `${mediaGradient}, url(${c.media})` }}></div>
+            <div class="content">
+              <div class="publication-type" data-type={c.type}>{c.type}</div>
+              <h3 class="header"><BilingualText text={c.title} /></h3>
+              <p class="subtitle"><BilingualText text={c.subtitle} /></p>
+              <a href={c.projectLink} target="_blank" rel="noopener noreferrer" class="btn">
+                <BilingualText text={buttons.openPdf} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

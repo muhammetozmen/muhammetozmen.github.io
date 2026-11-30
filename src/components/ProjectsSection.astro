@@ -1,0 +1,45 @@
+---
+// Ana sayfa "Projeler ve Deneyim": öne çıkan projeler (hero proje hariç) + deneyim kartları.
+import BilingualText from "./atoms/BilingualText.astro"
+import EntryCard from "./EntryCard.astro"
+import Experience from "./Experience.jsx"
+import { sections, buttons } from "../data/i18n"
+import { projectUrl } from "../utils/content"
+import "../styles/projects.scss"
+
+const { projects, heroId } = Astro.props
+const shown = projects.filter((p) => p.data.featured && p.id !== heroId)
+---
+
+<section class="section" id="projects" aria-labelledby="projects-heading">
+  <div class="container">
+    <h2 id="projects-heading" class="fade-in-section"><BilingualText text={sections.projects} /></h2>
+    <div class="project-wrapper">
+      <div class="projects-grid">
+        {shown.map((p) => (
+          <div class="fade-in-section">
+            <EntryCard
+              href={projectUrl(p)}
+              title={p.data.title}
+              summary={p.data.summary}
+              image={p.data.image}
+              tag={p.data.tags[0]}
+              subtitle={p.data.tags.slice(1, 4).join(" · ")}
+              buttons={[
+                { label: buttons.explore, href: projectUrl(p) },
+                ...(p.data.github ? [{ label: "GitHub", href: p.data.github, external: true }] : []),
+              ]}
+            />
+          </div>
+        ))}
+      </div>
+      <div class="projects-toggle-wrap">
+        <a class="projects-toggle-btn" href="/projects/"><BilingualText text={buttons.allProjectsPage} /></a>
+      </div>
+      <div class="internships-subsection" id="work">
+        <h3 class="internships-subheading fade-in-section"><BilingualText text={sections.internships} /></h3>
+        <Experience client:visible />
+      </div>
+    </div>
+  </div>
+</section>

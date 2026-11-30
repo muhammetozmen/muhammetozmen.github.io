@@ -1,0 +1,25 @@
+---
+// Yetenek ızgarası. Veri: src/data/skills.js
+import BilingualText from "./atoms/BilingualText.astro"
+import { sections } from "../data/i18n"
+import { skills } from "../data/skills"
+import { resolveAsset } from "../utils/i18n"
+import "../styles/skills.scss"
+---
+
+<section class="section" id="skills" aria-labelledby="skills-heading">
+  <div class="container">
+    <h2 id="skills-heading" class="fade-in-section"><BilingualText text={sections.skills} /></h2>
+    <div class="skills-wrapper">
+      <div class="grid">
+        {skills.map((skill) => (
+          <div class="skill-item fade-in-section">
+            <img src={resolveAsset(skill.img)} alt="" aria-hidden="true" loading="lazy" />
+            <h3><BilingualText text={skill.title} /></h3>
+            <p><BilingualText text={skill.para} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
