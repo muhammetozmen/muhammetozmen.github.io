@@ -380,44 +380,49 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
   display: none !important;
 }
 
-// Kart ızgaraları: ortalanmış, 2 sütunlu geniş kartlar (referans: NVIDIA bölümü). Son satır da ortalanır.
+// Kart ızgaraları: ortalanmış sarmalama. Projeler 2 sütun; diğer tüm ızgaralar (eğitim, sertifika, yetenek, son yazılar) 3 sütun.
+// gap !important: projects.scss kendi gap'ini (1.35rem) yazdığı için toplam genişlik taşıp satır kırılıyordu.
+// Genişliklerde birkaç px pay bırakıldı: sub-pixel yuvarlamada satır kırılmasın.
 .projects-grid,
+.posts-grid,
 .education-wrapper .grid,
-.publications-wrapper .grid {
-  display: flex !important;
-  flex-wrap: wrap;
-  justify-content: center;
-  grid-template-columns: none !important;
-  gap: 20px;
-
-  > * {
-    width: calc((100% - 20px) / 2);
-  }
-
-  @media (max-width: 760px) {
-    > * {
-      width: 100%;
-      max-width: 520px;
-    }
-  }
-}
-
-// Yetenek kartları: 4 sütun, ortalı.
+.publications-wrapper .grid,
 .skills-wrapper .grid {
   display: flex !important;
   flex-wrap: wrap;
   justify-content: center;
   grid-template-columns: none !important;
-  gap: 16px;
+  gap: 20px !important;
+}
 
-  > * {
-    width: calc((100% - 48px) / 4);
+.projects-grid > * {
+  width: calc(50% - 12px);
+}
+
+.posts-grid > *,
+.education-wrapper .grid > *,
+.publications-wrapper .grid > *,
+.skills-wrapper .grid > * {
+  width: calc((100% - 56px) / 3);
+}
+
+@media (max-width: 900px) {
+  .posts-grid > *,
+  .education-wrapper .grid > *,
+  .publications-wrapper .grid > *,
+  .skills-wrapper .grid > * {
+    width: calc(50% - 12px);
   }
+}
 
-  @media (max-width: 900px) {
-    > * {
-      width: calc((100% - 16px) / 2);
-    }
+@media (max-width: 760px) {
+  .projects-grid > *,
+  .posts-grid > *,
+  .education-wrapper .grid > *,
+  .publications-wrapper .grid > *,
+  .skills-wrapper .grid > * {
+    width: 100%;
+    max-width: 520px;
   }
 }
 

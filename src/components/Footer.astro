@@ -3,7 +3,7 @@
 import "../styles/footer.scss"
 import BilingualText from "./atoms/BilingualText.astro"
 import { sections, footer } from "../data/i18n"
-import { name, social, contactEmail, contactSubHeading, openToWork } from "../data/site"
+import { name, social, contactEmail, contactSubHeading, openToWork, personalNote, drawingsLink } from "../data/site"
 import { resolveAsset } from "../utils/i18n"
 
 // shortcut: ilk yıl sabit, eski sitenin başlangıcı bilinmiyor; kullanıcı doğru yılı yazsın
@@ -19,6 +19,10 @@ const startYear = 2025
           <BilingualText text={contactSubHeading} />
         </p>
       )}
+      <p class="personal-note fade-in-section" style="--fade-delay: 0.2s">
+        <BilingualText text={personalNote} />
+        <a href="/drawings/"><BilingualText text={drawingsLink} /></a>
+      </p>
       <a class="email-link fade-in-section" href={`mailto:${contactEmail}`}>{contactEmail}</a>
       <div class="social-icons fade-in-section">
         {social.map((s) => (

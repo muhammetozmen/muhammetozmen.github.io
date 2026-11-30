@@ -20,7 +20,7 @@ const categoryLabel = (key) => postCategories.find((c) => c.key === key)?.label
       {latest.length === 0 ? (
         <p><BilingualText text={labels.noPosts} /></p>
       ) : (
-        <div class="projects-grid">
+        <div class="posts-grid">
           {latest.map((p) => (
             <div class="fade-in-section">
               <EntryCard

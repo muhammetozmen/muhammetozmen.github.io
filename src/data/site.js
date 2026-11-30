@@ -43,6 +43,12 @@ export const openToWork = true
 export const contactSubHeading = { tr: "Yeni fırsatlara açığım", en: "Open to work" }
 export const contactEmail = "ozmen.muhammet@outlook.com"
 
+export const personalNote = {
+  tr: "Boş vakitlerimde çizim yapıyorum. Çizimlerim için",
+  en: "In my free time I draw. For my drawings,",
+}
+export const drawingsLink = { tr: "Çizimler sayfasına bakın.", en: "see the Drawings page." }
+
 export const cv = {
   tr: "/assets/documents/cv-tr.pdf",
   en: "/assets/documents/cv-en.pdf",
