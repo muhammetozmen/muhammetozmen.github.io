@@ -1,0 +1,11 @@
+---
+// Bölüm başlığı: ikon + h2 + alt çizgi (arşiv tasarımı).
+import Icon from "./atoms/Icon.astro"
+import BilingualText from "./atoms/BilingualText.astro"
+const { icon, title, id } = Astro.props
+---
+
+<div class="section-head fade-in-section" id={id}>
+  <Icon name={icon} size={24} color="var(--accent-blue)" />
+  <h2><BilingualText text={title} /></h2>
+</div>

@@ -1,8 +1,9 @@
 ---
-// Blog listesi + arama. Arama dizini (#post-index) build'de gömülür; filtreleme scripts/search.js'te.
+// Blog listesi: ortalı başlık, arama, dikey kart listesi (arşiv tasarımı). Arama dizini build'de gömülür; filtre scripts/search.js.
 import BaseLayout from "../../layouts/BaseLayout.astro"
+import PageHead from "../../components/PageHead.astro"
 import BilingualText from "../../components/atoms/BilingualText.astro"
-import EntryCard from "../../components/EntryCard.astro"
+import Icon from "../../components/atoms/Icon.astro"
 import { nav, buttons, labels } from "../../data/i18n"
 import { postCategories } from "../../data/postCategories"
 import { getPosts, postUrl, formatDate } from "../../utils/content"
@@ -13,19 +14,14 @@ const posts = await getPosts()
 const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
 const index = posts.map((p) => {
   const [tr = "", en = ""] = p.body.split('<div lang="en"')
-  return {
-    url: postUrl(p),
-    title: p.data.title,
-    keywords: p.data.keywords,
-    text: { tr: plain(tr), en: plain(en) },
-  }
+  return { url: postUrl(p), title: p.data.title, keywords: p.data.keywords, text: { tr: plain(tr), en: plain(en) } }
 })
 ---
 
-<BaseLayout title={nav.blog} description={{ tr: "Teknik ve genel yazılar.", en: "Technical and general posts." }} pathname="/blog/">
-  <section class="section" aria-labelledby="blog-heading">
+<BaseLayout title={nav.blog} description={{ tr: "Teknik rehberler ve notlar.", en: "Technical guides and notes." }} pathname="/blog/">
+  <section class="section pt-5">
     <div class="container">
-      <h1 id="blog-heading" class="fade-in-section"><BilingualText text={nav.blog} /></h1>
+      <PageHead title={nav.blog} intro={{ tr: "Teknik rehberler ve notlar.", en: "Technical guides and notes." }} />
       <form class="search" role="search" onsubmit="return false">
         <label for="post-search"><BilingualText text={labels.search} /></label>
         <input type="search" id="post-search" autocomplete="off" />
@@ -35,21 +31,23 @@ const index = posts.map((p) => {
         const list = posts.filter((p) => p.data.category === cat.key)
         return list.length > 0 && (
           <section class="postcat">
-            <h2><BilingualText text={cat.label} /></h2>
-            <div class="projects-grid">
+            <div class="section-head"><h2><BilingualText text={cat.label} /></h2></div>
+            <div class="post-list">
               {list.map((p) => (
-                <div class="fade-in-section">
-                  <EntryCard
-                    href={postUrl(p)}
-                    title={p.data.title}
-                    summary={p.data.summary}
-                    image={p.data.image}
-                    tag={getText(cat.label, "tr")}
-                    subtitle={formatDate(p.data.date)}
-                    buttons={[{ label: buttons.readPost, href: postUrl(p) }]}
-                    attrs={{ "data-url": postUrl(p) }}
-                  />
-                </div>
+                <article class="project-card post-card fade-in-section" data-url={postUrl(p)}>
+                  {p.data.image && (
+                    <a class="project-media post-media" href={postUrl(p)} tabindex="-1" aria-hidden="true">
+                      <img src={p.data.image} alt="" class="project-media-element" loading="lazy" />
+                      <span class="project-tag">{getText(cat.label, "tr")}</span>
+                    </a>
+                  )}
+                  <div class="post-body">
+                    <p class="post-date"><Icon name="calendar" size={15} /> <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></p>
+                    <h3><a href={postUrl(p)}><BilingualText text={p.data.title} /></a></h3>
+                    <p class="post-summary"><BilingualText text={p.data.summary} /></p>
+                    <a class="project-link-btn" href={postUrl(p)}><BilingualText text={buttons.readPost} /></a>
+                  </div>
+                </article>
               ))}
             </div>
           </section>

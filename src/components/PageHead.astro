@@ -1,0 +1,10 @@
+---
+// Sayfa başlığı: ortalı h1 + açıklama satırı (arşiv tasarımı).
+import BilingualText from "./atoms/BilingualText.astro"
+const { title, intro } = Astro.props
+---
+
+<div class="page-head fade-in-section">
+  <h1><BilingualText text={title} /></h1>
+  {intro && <p class="page-intro"><BilingualText text={intro} /></p>}
+</div>

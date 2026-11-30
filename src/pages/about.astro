@@ -10,9 +10,9 @@ const { Content } = await render(entry)
 
 <BaseLayout title={entry.data.title} description={entry.data.description} pathname="/about/">
   <section class="section" aria-labelledby="about-heading">
-    <div class="container entry about">
+    <div class="container portfolio-container">
       <h1 id="about-heading" class="sr-only">{entry.data.title.en}</h1>
-      <article class="entry-content"><Content /></article>
+      <div class="project-card about-card fade-in-section"><article class="entry-content"><Content /></article></div>
     </div>
   </section>
 </BaseLayout>

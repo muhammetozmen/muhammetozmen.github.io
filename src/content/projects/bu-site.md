@@ -6,6 +6,7 @@ summary:
   tr: Jekyll ile üretilen, iki dilli, bakımı kolay portfolyo ve yazı sitesi. Görünümü 2003 tarihli SimpleBits sayfasından esinlendi.
   en: A bilingual, low-maintenance portfolio and writing site built with Jekyll. Its look is inspired by a 2003 SimpleBits page.
 date: 2026-11-01
+image: /assets/img/thumbs/bu-site.jpg
 tags:
 - Jekyll
 - Liquid

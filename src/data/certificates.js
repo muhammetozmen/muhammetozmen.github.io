@@ -1,5 +1,5 @@
 // Sertifikalar (ana sayfa, /documents/, /portfolio/ Belgeler). Yeni sertifika: PDF'i public/assets/documents/certificates/, önizlemeyi public/assets/img/portfolio/ içine koy, kayıt ekle.
-// `type` rozet etiketidir. Kaynak: eski site _includes/documents.md.
+// `type` çift dilli rozet etiketidir (tr değeri CSS renk seçicisinde kullanılır). Kaynak: eski site _includes/documents.md.
 const doc = (f) => `/assets/documents/certificates/${f}.pdf`
 const img = (f) => `/assets/img/portfolio/certificate-${f}.png`
 
@@ -10,7 +10,7 @@ export const certificates = [
     subtitle: { tr: "2022", en: "2022" },
     media: img("2022-tourism-technologies-finalist"),
     projectLink: doc("2022-tourism-technologies-finalist"),
-    type: "Teknofest",
+    type: { tr: "TEKNOFEST", en: "TEKNOFEST" },
   },
   {
     id: "berlitz",
@@ -18,7 +18,7 @@ export const certificates = [
     subtitle: { tr: "2024", en: "2024" },
     media: img("2024-berlitz-level-5-english"),
     projectLink: doc("2024-berlitz-level-5-english"),
-    type: "Berlitz",
+    type: { tr: "Berlitz", en: "Berlitz" },
   },
   {
     id: "mentor",
@@ -26,7 +26,7 @@ export const certificates = [
     subtitle: { tr: "2024", en: "2024" },
     media: img("2024-instructor-mentor-appreciation"),
     projectLink: doc("2024-instructor-mentor-appreciation"),
-    type: "Mentörlük",
+    type: { tr: "Mentörlük", en: "Mentorship" },
   },
   {
     id: "helicopter",
@@ -34,6 +34,6 @@ export const certificates = [
     subtitle: { tr: "2024", en: "2024" },
     media: img("2024-helicopter-design-competition"),
     projectLink: doc("2024-helicopter-design-competition"),
-    type: "Yarışma",
+    type: { tr: "TEKNOFEST", en: "TEKNOFEST" },
   },
 ]

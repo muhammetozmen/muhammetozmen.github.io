@@ -494,3 +494,159 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
 }
 
 .postcat { margin-top: 2rem; }
+
+// ---- Arşiv tasarımı (Archived/website-astro) uyarlaması: sayfa başlığı, bölüm başlığı, çerçeveli detaylar, dikey liste, belgeler.
+.page-head {
+  text-align: center;
+  margin-bottom: 2.5rem;
+
+  h1 { margin-bottom: 0.5rem; }
+  .page-intro {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-muted);
+  }
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2.5rem 0 1.25rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+
+  h2 { margin: 0; font-size: 1.5rem; }
+}
+
+.portfolio-container { max-width: 900px; }
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.entry-container { max-width: 860px; }
+
+.entry-frame {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+
+  @media (max-width: 600px) { padding: 1.25rem; }
+}
+
+.entry-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+
+  h1 { font-size: 2rem; font-weight: 700; margin: 0.4rem 0 0; }
+  .post-date { margin: 0; }
+}
+
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+
+  span {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+}
+
+.entry-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.entry-result { margin: 0 0 1rem; }
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.post-card {
+  padding: 0;
+}
+
+.post-media { aspect-ratio: 21 / 9; }
+
+.post-body {
+  padding: 1.25rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  h3 { margin: 0; font-size: 1.25rem; }
+  h3 a { color: var(--text-primary); text-decoration: none; }
+  .post-summary { margin: 0; color: var(--text-secondary); line-height: 1.6; }
+  .project-link-btn { align-self: flex-start; margin-top: 0.4rem; }
+}
+
+.post-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--accent-blue);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.portfolio-card {
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+
+  @media (max-width: 900px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+.doc-card {
+  padding: 1.75rem 1.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+
+  h3 { margin: 0; font-size: 1.05rem; }
+  p { margin: 0 0 0.8rem; color: var(--text-muted); font-size: 0.9rem; flex: 1; }
+}
+
+.doc-icon {
+  padding: 0.8rem;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  margin-bottom: 0.4rem;
+}
+
+.about-card {
+  padding: 2rem;
+  margin-bottom: 1rem;
+}
+
+// Makale gövdesi sola hizalı (genel h2/h3 ortalaması içerikte bozulmasın).
+.entry-content {
+  text-align: left;
+
+  h2, h3, h4 { text-align: left; }
+}

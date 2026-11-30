@@ -17,7 +17,7 @@ const Experience = () => {
     <div className="education-wrapper">
       <div className="grid">
         {experience.map((job, index) => (
-          <Fade bottom distance="20px" key={`${getText(job.title, "tr")}-${index}`}>
+          <Fade bottom distance="20px" key={`${getText(job.title, "tr")}-${index}`} style={{ display: "block" }}>
             <Card
               id={index}
               heading={getText(job.position, language)}

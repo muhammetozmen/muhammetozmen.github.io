@@ -1,12 +1,40 @@
 ---
-// Belgeler sayfası: sertifikalar.
+// Belgeler: özgeçmiş (TR/EN) ve lisans tezi kartları, ardından sertifikalar (arşiv tasarımı).
 import BaseLayout from "../layouts/BaseLayout.astro"
-import Certificates from "../components/Certificates.astro"
-import { nav } from "../data/i18n"
+import PageHead from "../components/PageHead.astro"
+import SectionHead from "../components/SectionHead.astro"
 import BilingualText from "../components/atoms/BilingualText.astro"
+import Icon from "../components/atoms/Icon.astro"
+import Certificates from "../components/Certificates.astro"
+import { nav, buttons } from "../data/i18n"
+import { cv } from "../data/site"
+
+const docs = [
+  { icon: "file-text", title: buttons.cvTr, desc: { tr: "Güncel Türkçe PDF özgeçmiş", en: "Up-to-date Turkish PDF resume" }, href: cv.tr },
+  { icon: "file-text", title: { tr: "CV (İngilizce)", en: "CV (English)" }, desc: { tr: "Güncel İngilizce PDF özgeçmiş", en: "Up-to-date English PDF resume" }, href: cv.en },
+  { icon: "graduation-cap", title: { tr: "Lisans Bitirme Tezi", en: "Bachelor's Thesis" }, desc: { tr: "Otonom taret projesinin tam tezi (PDF)", en: "Full thesis of the autonomous turret project (PDF)" }, href: "/assets/documents/bachelor-thesis.pdf" },
+]
 ---
 
 <BaseLayout title={nav.documents} description={{ tr: "Sertifikalarım ve belgelerim.", en: "My certificates and documents." }} pathname="/documents/">
-  <section class="section"><div class="container"><h1 class="sr-only"><BilingualText text={nav.documents} /></h1></div></section>
-  <Certificates />
+  <section class="section pt-5">
+    <div class="container portfolio-container">
+      <PageHead title={nav.documents} intro={{ tr: "Özgeçmiş dosyaları, lisans bitirme tezi ve resmi başarı sertifikaları.", en: "Resume files, bachelor capstone thesis, and official achievement certificates." }} />
+
+      <SectionHead icon="file-text" title={{ tr: "Özgeçmiş & Tez", en: "Resumes & Thesis" }} id="resumes" />
+      <div class="doc-grid">
+        {docs.map((d) => (
+          <div class="project-card doc-card fade-in-section">
+            <div class="doc-icon"><Icon name={d.icon} size={32} color="var(--accent-blue)" /></div>
+            <h3><BilingualText text={d.title} /></h3>
+            <p><BilingualText text={d.desc} /></p>
+            <a class="primary-btn" href={d.href} target="_blank" rel="noopener noreferrer"><BilingualText text={buttons.openPdf} /></a>
+          </div>
+        ))}
+      </div>
+
+      <SectionHead icon="award" title={{ tr: "Sertifikalar", en: "Certificates" }} id="certificates" />
+      <Certificates showHeading={false} />
+    </div>
+  </section>
 </BaseLayout>

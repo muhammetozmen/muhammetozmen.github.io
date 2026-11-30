@@ -23,7 +23,7 @@ const Education = () => {
         <div className="education-wrapper">
           <div className="grid">
             {education.map((school, index) => (
-              <Fade bottom distance="20px" key={getText(school.title, "tr")}>
+              <Fade bottom distance="20px" key={getText(school.title, "tr")} style={{ display: "block" }}>
                 <Card
                   id={index}
                   heading={getText(school.title, language)}

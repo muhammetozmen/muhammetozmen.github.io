@@ -1,10 +1,11 @@
 ---
-// Proje detay sayfası. Özet (summary) burada BASILMAZ (yalnızca kartlarda görünür); meta description olarak kullanılır.
+// Proje detay sayfası. Özet (summary) burada BASILMAZ (yalnızca kartlarda); meta description olarak kullanılır.
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import BilingualText from "../../components/atoms/BilingualText.astro"
+import Icon from "../../components/atoms/Icon.astro"
 import AiNote from "../../components/AiNote.astro"
 import { getCollection, render } from "astro:content"
-import { labels, buttons } from "../../data/i18n"
+import { labels, buttons, nav } from "../../data/i18n"
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects")
@@ -17,20 +18,33 @@ const d = project.data
 ---
 
 <BaseLayout title={d.title} description={d.summary} pathname={`/projects/${project.id}/`}>
-  <section class="section" aria-labelledby="project-heading">
-    <div class="container entry">
-      <h1 id="project-heading"><BilingualText text={d.title} /></h1>
-      <p class="entry-meta">{d.tags.join(" · ")}</p>
-      <AiNote translated={d.ai_translated} />
-      {d.result && (
-        <p class="result"><strong><BilingualText text={labels.result} />:</strong> <BilingualText text={d.result} /></p>
-      )}
-      <div class="entry-links">
-        {d.github && <a class="project-link-btn" href={d.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
-        {d.demo && <a class="project-link-btn" href={d.demo} target="_blank" rel="noopener noreferrer">Demo</a>}
-      </div>
-      <article class="entry-content">
-        <Content />
+  <section class="section pt-5">
+    <div class="container entry-container">
+      <a class="back-link fade-in-section" href="/projects/">← <BilingualText text={buttons.allProjectsPage} /></a>
+      <article class="entry-frame fade-in-section">
+        <header class="entry-header">
+          <h1><BilingualText text={d.title} /></h1>
+          {d.tags.length > 0 && (
+            <div class="entry-tags">
+              {d.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+          )}
+          <div class="entry-actions">
+            {d.github && (
+              <a class="primary-btn" href={d.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external-link" size={14} /></a>
+            )}
+            {d.demo && (
+              <a class="secondary-btn" href={d.demo} target="_blank" rel="noopener noreferrer">Demo <Icon name="external-link" size={14} /></a>
+            )}
+          </div>
+        </header>
+        <AiNote translated={d.ai_translated} />
+        {d.result && (
+          <p class="entry-result"><strong><BilingualText text={labels.result} />:</strong> <BilingualText text={d.result} /></p>
+        )}
+        <div class="entry-content">
+          <Content />
+        </div>
       </article>
     </div>
   </section>

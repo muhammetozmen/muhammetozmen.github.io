@@ -1,12 +1,12 @@
 ---
 // Ana sayfa hero'su. Metinler: src/data/site.js. Kapak görseli: src/images/placeholders/hero-bg.svg
-// PLACEHOLDER: kapak görseli. Kendi fotoğrafını koyup bu import'u değiştir.
+// Kapak fotoğrafı: src/images/hero/hero-photo.jpg (kullanıcı fotoğrafı).
 import BilingualText from "./atoms/BilingualText.astro"
 import HeroTypewriter from "./atoms/HeroTypewriter.jsx"
 import { buttons } from "../data/i18n"
 import { name, heroGreeting, heroPrefix, headerParagraph, social } from "../data/site"
 import { getText, resolveAsset } from "../utils/i18n"
-import heroImage from "../images/placeholders/hero-bg.svg"
+import heroImage from "../images/hero/hero-photo.jpg"
 
 const backgroundImage = `linear-gradient(to bottom, rgba(245, 246, 252, 0) 0%, rgba(10, 18, 28, 0.18) 58%, rgba(10, 18, 28, 0.72) 100%), url(${resolveAsset(heroImage)})`
 const homeLinks = social.filter((s) => s.home)

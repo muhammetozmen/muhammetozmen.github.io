@@ -44,8 +44,8 @@ export const contactSubHeading = { tr: "Yeni fırsatlara açığım", en: "Open 
 export const contactEmail = "ozmen.muhammet@outlook.com"
 
 export const personalNote = {
-  tr: "Boş vakitlerimde çizim yapıyorum. Çizimlerim için",
-  en: "In my free time I draw. For my drawings,",
+  tr: "İş dışında video oyunu oynar, film izler ve çizim yaparım. Yarışmalarda ve gönüllü programlarda yer almayı, yeni teknolojileri denemeyi severim. Çizimlerimin tamamı için",
+  en: "Outside of work, I play video games, watch films and draw. I enjoy taking part in competitions and volunteer programmes, and trying out new technologies. For all my drawings,",
 }
 export const drawingsLink = { tr: "Çizimler sayfasına bakın.", en: "see the Drawings page." }
 

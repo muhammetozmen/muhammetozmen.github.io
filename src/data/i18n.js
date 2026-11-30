@@ -35,6 +35,8 @@ export const buttons = {
   more: { tr: "Daha fazla", en: "More" },
   readPost: { tr: "Yazıyı oku", en: "Read post" },
   openPdf: { tr: "PDF'i aç", en: "Open PDF" },
+  allPosts: { tr: "Tüm Yazılara Dön", en: "Back to all writing" },
+  cvTr: { tr: "CV (Türkçe)", en: "CV (Turkish)" },
   close: { tr: "Kapat", en: "Close" },
 }
 

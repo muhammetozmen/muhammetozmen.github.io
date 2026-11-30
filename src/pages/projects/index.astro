@@ -1,7 +1,7 @@
 ---
-// Projeler listesi. Tüm projeler, en yeni üstte. Kart özeti (summary) burada görünür.
+// Projeler listesi: ortalı başlık, 2 sütun kart. Kart özeti (summary) burada görünür.
 import BaseLayout from "../../layouts/BaseLayout.astro"
-import BilingualText from "../../components/atoms/BilingualText.astro"
+import PageHead from "../../components/PageHead.astro"
 import EntryCard from "../../components/EntryCard.astro"
 import { nav, buttons } from "../../data/i18n"
 import { getProjects, projectUrl } from "../../utils/content"
@@ -10,9 +10,12 @@ const projects = await getProjects()
 ---
 
 <BaseLayout title={nav.projects} description={{ tr: "Yaptığım yazılım ve donanım projeleri.", en: "Software and hardware projects I have built." }} pathname="/projects/">
-  <section class="section" aria-labelledby="projects-page-heading">
+  <section class="section pt-5">
     <div class="container">
-      <h1 id="projects-page-heading" class="fade-in-section"><BilingualText text={nav.projects} /></h1>
+      <PageHead
+        title={nav.projects}
+        intro={{ tr: "Gömülü sistemler, bilgisayarlı görü ve yapay zekâ alanında geliştirdiğim projeler.", en: "Projects I built in embedded systems, computer vision, and artificial intelligence." }}
+      />
       <div class="project-wrapper">
         <div class="projects-grid">
           {projects.map((p) => (
@@ -24,7 +27,10 @@ const projects = await getProjects()
                 image={p.data.image}
                 tag={p.data.tags[0]}
                 subtitle={p.data.tags.slice(1, 4).join(" · ")}
-                buttons={[{ label: buttons.explore, href: projectUrl(p) }]}
+                buttons={[
+                  { label: buttons.explore, href: projectUrl(p) },
+                  ...(p.data.github ? [{ label: "GitHub", href: p.data.github, external: true }] : []),
+                ]}
               />
             </div>
           ))}
