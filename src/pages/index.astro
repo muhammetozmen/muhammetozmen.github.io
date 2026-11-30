@@ -1,8 +1,7 @@
 ---
-// Ana sayfa: Hero -> Öne Çıkan Proje -> Eğitim -> Sertifikalar -> Projeler ve Deneyim -> Son Paylaşımlar -> Yetenekler (-> Footer, layout'ta).
+// Ana sayfa sırası: Hero -> Projeler ve Deneyim (içinde Öne Çıkan Proje) -> Eğitim -> Sertifikalar -> Son Paylaşımlar -> Yetenekler (Footer layout'ta).
 import BaseLayout from "../layouts/BaseLayout.astro"
 import Header from "../components/Header.astro"
-import HeroProject from "../components/HeroProject.jsx"
 import Education from "../components/Education.jsx"
 import Certificates from "../components/Certificates.astro"
 import ProjectsSection from "../components/ProjectsSection.astro"
@@ -37,10 +36,9 @@ const jsonLd = {
 
 <BaseLayout title={seo.title} description={seo.description} pathname="/" {jsonLd}>
   <Header />
-  <HeroProject client:visible project={heroProps} />
+  <ProjectsSection {projects} {heroProps} heroId={hero.id} />
   <Education client:visible />
   <Certificates />
-  <ProjectsSection {projects} heroId={hero.id} />
   <LatestPosts {posts} />
   <Skills />
 </BaseLayout>

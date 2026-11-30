@@ -379,3 +379,75 @@ video:not([controls])::-webkit-media-controls-play-button,
 video:not([controls])::-webkit-media-controls-start-playback-button {
   display: none !important;
 }
+
+// Kart ızgaraları: ortalanmış sarmalama. CSS grid'in son satırı sola yaslanır; flex-wrap + center ile son satır da ortalanır.
+.projects-grid,
+.education-wrapper .grid,
+.publications-wrapper .grid,
+.hero-project-case-grid,
+.hero-project-gallery-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  grid-template-columns: none !important;
+  gap: 16px;
+
+  > * {
+    width: calc((100% - 32px) / 3);
+  }
+
+  @media (max-width: 900px) {
+    > * {
+      width: calc((100% - 16px) / 2);
+    }
+  }
+
+  @media (max-width: 600px) {
+    > * {
+      width: 100%;
+      max-width: 420px;
+    }
+  }
+}
+
+.skills-wrapper .grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  grid-template-columns: none !important;
+  gap: 16px;
+
+  > * {
+    width: calc((100% - 48px) / 4);
+  }
+
+  @media (max-width: 900px) {
+    > * {
+      width: calc((100% - 16px) / 2);
+    }
+  }
+}
+
+// Mobilde görseller küçülür (yükseklik sınırı); kart genişliği yukarıda.
+@media (max-width: 600px) {
+  .project-media,
+  .hero-project-featured-media,
+  .hero-project-case-media,
+  .hero-project-gallery-media {
+    aspect-ratio: 16 / 9 !important;
+    max-height: 180px;
+    height: auto !important;
+  }
+}
+
+// Koyu temada tek renkli ikonlar okunur olsun (GitHub için zaten ayrı kural var).
+[data-theme="dark"] .skill-item img,
+[data-theme="dark"] .social-icons img[src*="gmail"],
+[data-theme="dark"] .social-icons img[src*="youtube"] {
+  filter: brightness(0) invert(1);
+}
+
+// Arka plan dekor ikonları ekran dışına taşabilir; yatay kaydırma oluşmasın.
+.layout-container {
+  overflow-x: clip;
+}

@@ -25,7 +25,7 @@ const homeLinks = social.filter((s) => s.home)
         </p>
         <p class="hero-summary fade-in-section"><BilingualText text={headerParagraph} /></p>
         <div class="hero-actions fade-in-section">
-          <a href="#hero-project" class="primary-btn hero-primary-cta"><BilingualText text={buttons.selectedWork} /></a>
+          <a href="#projects" class="primary-btn hero-primary-cta"><BilingualText text={buttons.selectedWork} /></a>
           <a href="/resume/" class="secondary-btn hero-secondary-cta"><BilingualText text={buttons.resumeCta} /></a>
           {homeLinks.map((s) => (
             <a href={s.url} target="_blank" rel="noopener noreferrer" class="secondary-btn hero-tertiary-cta">{s.label}</a>

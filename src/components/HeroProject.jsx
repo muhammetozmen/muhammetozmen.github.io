@@ -23,11 +23,11 @@ const HeroProject = ({ project }) => {
   const title = getText(project.title, language)
 
   return (
-    <section className="section" id="hero-project" aria-labelledby="hero-project-heading">
-      <div className="container">
+    <div id="hero-project" className="hero-project-embed">
+      <div>
         <Fade bottom distance="20px">
           <div className="hero-project-header">
-            <h2 id="hero-project-heading">{getText(sections.heroProject, language)}</h2>
+            <h3 id="hero-project-heading">{getText(sections.heroProject, language)}</h3>
             <p className="hero-project-role-subtitle">
               {[...project.tags.slice(0, 3), project.year].join(" · ")}
             </p>
@@ -115,7 +115,7 @@ const HeroProject = ({ project }) => {
           )}
         </div>
       </div>
-    </section>
+    </div>
   )
 }
 

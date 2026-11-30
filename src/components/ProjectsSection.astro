@@ -1,13 +1,15 @@
 ---
-// Ana sayfa "Projeler ve Deneyim": öne çıkan projeler (hero proje hariç) + deneyim kartları.
-import BilingualText from "./atoms/BilingualText.astro"
+// "Projeler ve Deneyim" bölümü (ana sayfada en üstte). Sırası: başlık -> Öne Çıkan Proje vitrini (hero) -> diğer öne çıkan projeler -> deneyim.
+// Props: projects (tüm koleksiyon), heroProps (vitrin verisi, düz JSON), heroId (vitrin projesinin id'si; kartlarda tekrar edilmez).
 import EntryCard from "./EntryCard.astro"
 import Experience from "./Experience.jsx"
+import HeroProject from "./HeroProject.jsx"
+import BilingualText from "./atoms/BilingualText.astro"
 import { sections, buttons } from "../data/i18n"
 import { projectUrl } from "../utils/content"
 import "../styles/projects.scss"
 
-const { projects, heroId } = Astro.props
+const { projects, heroProps, heroId } = Astro.props
 const shown = projects.filter((p) => p.data.featured && p.id !== heroId)
 ---
 
@@ -15,6 +17,7 @@ const shown = projects.filter((p) => p.data.featured && p.id !== heroId)
   <div class="container">
     <h2 id="projects-heading" class="fade-in-section"><BilingualText text={sections.projects} /></h2>
     <div class="project-wrapper">
+      <HeroProject client:visible project={heroProps} />
       <div class="projects-grid">
         {shown.map((p) => (
           <div class="fade-in-section">
