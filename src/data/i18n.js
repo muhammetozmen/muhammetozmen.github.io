@@ -4,7 +4,6 @@ export const nav = {
   projects: { tr: "Projelerim", en: "Projects" },
   blog: { tr: "Blog", en: "Blog" },
   portfolio: { tr: "Portfolyom", en: "Portfolio" },
-  drawings: { tr: "Çizimlerim", en: "Drawings" },
   documents: { tr: "Belgelerim", en: "Documents" },
   about: { tr: "Hakkımda", en: "About" },
   resume: { tr: "CV", en: "Resume" },

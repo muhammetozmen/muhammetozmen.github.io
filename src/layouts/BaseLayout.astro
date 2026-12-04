@@ -24,17 +24,14 @@ const titles = { tr: getText(title, "tr"), en: getText(title, "en") }
       // Sayfa çizilmeden önce tema ve dil belirlenir (yanlış tema/dil bir an bile görünmesin).
       var root = document.documentElement
       try {
-        var theme = localStorage.getItem("theme")
-        if (theme !== "dark" && theme !== "light") {
-          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-        }
+        var theme = localStorage.getItem("theme") === "dark" ? "dark" : "light"
         root.setAttribute("data-theme", theme)
       } catch (e) {}
       var lang = new URLSearchParams(window.location.search).get("lang")
       try {
         if (lang !== "tr" && lang !== "en") lang = localStorage.getItem("lang")
       } catch (e) {}
-      if (lang !== "tr" && lang !== "en") lang = (navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en"
+      if (lang !== "tr" && lang !== "en") lang = "tr"
       root.lang = lang
       root.classList.add("js")
       var applyTitle = function () {

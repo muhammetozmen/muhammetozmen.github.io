@@ -24,24 +24,6 @@ const applyTheme = (nextTheme, { persist }) => {
   window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: nextTheme }))
 }
 
-if (typeof window !== "undefined" && window.matchMedia) {
-  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
-  const handleSystemChange = event => {
-    let stored = null
-    try {
-      stored = window.localStorage.getItem("theme")
-    } catch (e) {}
-    if (!stored) {
-      applyTheme(event.matches ? "dark" : "light", { persist: false })
-    }
-  }
-  if (mediaQuery.addEventListener) {
-    mediaQuery.addEventListener("change", handleSystemChange)
-  } else if (mediaQuery.addListener) {
-    mediaQuery.addListener(handleSystemChange)
-  }
-}
-
 export const useTheme = () => {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "light")
 
