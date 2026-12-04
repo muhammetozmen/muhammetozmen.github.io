@@ -6,7 +6,7 @@ summary:
   tr: Fedora'ya nasıl nvidia sürücüsü kurulur hakkında bir rehber.
   en: A guide about how to install Nvidia drivers on Fedora.
 date: '2026-05-21'
-image: /assets/img/thumbs/fedora-nvidia.webp
+image: /assets/img/posts/fedora-nvidia-driver/banner.png
 category: teknik
 keywords:
   tr: nvidia, fedora, linux, sürücü, driver, rpm, secure boot
@@ -14,8 +14,6 @@ keywords:
 ai_translated: true
 ---
 <div lang="tr">
-
-![Banner](/assets/img/posts/fedora-nvidia-driver/banner.png)
 
 > **Uyarı:** Bu blogda paylaşılan içerikler yalnızca bilgilendirme amaçlıdır. Herhangi bir hata, eksiklik veya kullanım sonucu doğabilecek sorunlardan sorumluluk kabul edilmez. Anlatılanları uygulamak tamamen okuyucunun kendi sorumluluğundadır.
 
@@ -172,8 +170,6 @@ Bu görseldekine benzer bir çıktı görüyorsanız başarıyla kurulum yaptı�
 
 </div>
 <div lang="en">
-
-![Banner](/assets/img/posts/fedora-nvidia-driver/banner.png)
 
 > **Warning:** The contents shared in this blog are for informational purposes only. No liability is accepted for any errors, omissions, or issues that may arise from its use. Applying the steps described is entirely at the reader's own risk.
 

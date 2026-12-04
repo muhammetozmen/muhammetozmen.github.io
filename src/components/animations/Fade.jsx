@@ -1,108 +1,33 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef } from "react";
 
-const Fade = ({
-  children,
-  bottom = false,
-  top = false,
-  left = false,
-  right = false,
-  distance = "24px",
-  duration = 0.6,
-  delay = 0,
-  cascade = false,
-  ...props
-}) => {
-  const normalizeSeconds = (value, fallback) => {
-    if (typeof value !== "number" || Number.isNaN(value)) return fallback;
-    return value > 10 ? value / 1000 : value;
-  };
+// Kaydırınca belirme: .fade-in-section sınıfı (mains.scss) + IntersectionObserver. Astro'daki scripts/enhancements.js ile aynı mekanizma.
+const Fade = ({ children, style, className = "" }) => {
+  const ref = useRef(null);
 
-  const parseDistance = (dist) => {
-    if (typeof dist === "string" && dist.includes("px")) {
-      return parseInt(dist.replace("px", ""), 10) || 24;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("is-visible");
+      return undefined;
     }
-    return parseInt(dist, 10) || 24;
-  };
-
-  const distanceValue = parseDistance(distance);
-  const durationSeconds = normalizeSeconds(duration, 0.55);
-  const delaySeconds = normalizeSeconds(delay, 0);
-
-  let initialY = 0;
-  let initialX = 0;
-
-  if (bottom) initialY = distanceValue;
-  if (top) initialY = -distanceValue;
-  if (left) initialX = -distanceValue;
-  if (right) initialX = distanceValue;
-
-  const variants = {
-    hidden: {
-      opacity: 0,
-      y: initialY,
-      x: initialX,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      x: 0,
-      transition: {
-        duration: durationSeconds,
-        delay: delaySeconds,
-        ease: "easeOut",
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add("is-visible");
+          observer.disconnect();
+        }
       },
-    },
-  };
-
-  if (cascade) {
-    return (
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-80px" }}
-        variants={{
-          visible: {
-            transition: {
-              staggerChildren: 0.08,
-            },
-          },
-        }}
-        style={{
-          display: "contents",
-          ...props.style,
-        }}
-        {...props}
-      >
-        {React.Children.map(children, (child, index) => (
-          <motion.div
-            key={index}
-            variants={variants}
-            style={{
-              display: "contents",
-            }}
-          >
-            {child}
-          </motion.div>
-        ))}
-      </motion.div>
+      { rootMargin: "0px 0px -80px 0px" }
     );
-  }
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={variants}
-      style={{
-        display: "contents",
-        ...props.style,
-      }}
-      {...props}
-    >
+    <div ref={ref} className={`fade-in-section ${className}`.trim()} style={{ display: "block", ...style }}>
       {children}
-    </motion.div>
+    </div>
   );
 };
 

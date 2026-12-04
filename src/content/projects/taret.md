@@ -18,38 +18,36 @@ tags:
 featured: true
 ai_translated: true
 hero:
-  # PLACEHOLDER: Lorem ipsum, kendi metinlerinle değiştir
   impact:
-  - tr: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    en: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-  - tr: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    en: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-  - tr: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    en: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-  - tr: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    en: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-  # PLACEHOLDER: Lorem ipsum, kendi metinlerinle değiştir
+  - tr: Kamera görüntüsünden gerçek zamanlı kişi tespiti ve silahlı/silahsız sınıflandırma.
+    en: Real-time person detection from camera frames, with armed/unarmed classification.
+  - tr: Durum ve koordinat bilgisinin ana bilgisayara iletilmesi.
+    en: Sending the state and coordinates of the target to the host computer.
+  - tr: İki eksenli servo türet ile hedefin eş zamanlı takibi.
+    en: Simultaneous tracking of the target by a two-axis servo turret.
+  - tr: Hafif gimbal yapısıyla insansız hava veya kara araçlarına uyarlanabilir tasarım.
+    en: A light gimbal design that can be adapted to unmanned aerial or ground vehicles.
   highlights:
   - title:
-      tr: Lorem ipsum dolor sit amet
-      en: Lorem ipsum dolor sit amet
+      tr: Yerel çalışan tespit
+      en: Local detection
     text:
-      tr: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
-      en: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+      tr: YOLOv8 modeli kamera görüntüsünü ağ bağlantısı olmadan yerel bilgisayarda işler.
+      en: The YOLOv8 model processes camera frames on the local computer, without network dependency.
     image: /assets/img/projects/turret/turet-1.png
   - title:
-      tr: Lorem ipsum dolor sit amet
-      en: Lorem ipsum dolor sit amet
+      tr: Silahsız kişi tespiti
+      en: Unarmed person detection
     text:
-      tr: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
-      en: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+      tr: Silahsız bir kişi tespit edildiğinde sistem bu durumu sınıflandırır ve takip eder.
+      en: When an unarmed person is detected, the system classifies the state and tracks the person.
     image: /assets/img/projects/turret/turet-8.png
   - title:
-      tr: Lorem ipsum dolor sit amet
-      en: Lorem ipsum dolor sit amet
+      tr: Sınırlayıcı kutu ile takip
+      en: Bounding-box tracking
     text:
-      tr: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
-      en: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+      tr: Tespit edilen kişinin çerçevesi, servo hareketini belirleyen merkez koordinatını üretir.
+      en: The bounding box of the detected person provides the center coordinate that drives the servo motion.
     image: /assets/img/projects/turret/turet-11.png
   gallery:
   - src: /assets/img/projects/turret/turet-1.png

@@ -24,7 +24,7 @@ const HeroProject = ({ project }) => {
   return (
     <div id="hero-project" className="hero-project-embed">
       <div>
-        <Fade bottom distance="20px">
+        <Fade>
           <div className="hero-project-header">
             <h3 id="hero-project-heading">{getText(sections.heroProject, language)}</h3>
             <p className="hero-project-role-subtitle">
@@ -34,7 +34,7 @@ const HeroProject = ({ project }) => {
         </Fade>
 
         <div className="hero-project-section">
-          <Fade bottom distance="20px">
+          <Fade>
             <div className="hero-project-featured-showcase">
               <div className="hero-project-featured-media">
                 <Media src={project.image} alt={title} />

@@ -1,8 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { isVideoFile } from "../../utils/media";
 import { observeVideo } from "../../utils/videoPlayback";
-
-export { isVideoFile };
 
 const ViewportVideo = ({
   src,

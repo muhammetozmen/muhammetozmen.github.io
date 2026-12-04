@@ -3,33 +3,32 @@ title:
   tr: Kişisel Web Sitesi
   en: Personal Website
 summary:
-  tr: Jekyll ile üretilen, iki dilli, bakımı kolay portfolyo ve yazı sitesi. Görünümü 2003 tarihli SimpleBits sayfasından esinlendi.
-  en: A bilingual, low-maintenance portfolio and writing site built with Jekyll. Its look is inspired by a 2003 SimpleBits page.
+  tr: Astro ile üretilen, iki dilli portfolyo ve yazı sitesi. Markdown koleksiyonları, React adaları, arama, RSS ve Playwright testleriyle GitHub Actions üzerinden yayınlanır.
+  en: A bilingual portfolio and writing site built with Astro. Markdown collections, React islands, search, RSS, and Playwright tests, published through GitHub Actions.
 date: 2026-11-01
 image: /assets/img/thumbs/bu-site.jpg
 tags:
-- Jekyll
-- Liquid
-- CSS
-- JavaScript
+- Astro
+- React
+- SCSS
+- Vitest
 - Playwright
 - GitHub Actions
 github: https://github.com/muhammetozmen/muhammetozmen.github.io
 ---
-<!-- TODO(kullanıcı): Bu proje artık Astro sitesini anlatmalı; metni güncelle. -->
 <div lang="tr">
 
 ## Amaç
 
-Portfolyomu ve yazılarımı tek yerde, bakımı en az çaba isteyen bir yapıda yayınlamak.
+Portfolyomu ve yazılarımı tek yerde, bakımı kolay bir yapıda yayınlamak.
 
 ## Özellikler
 
-- **Tek dosyada iki dil.** Her sayfanın Türkçe ve İngilizce metni aynı Markdown dosyasında durur. Dil düğmesi adresi değiştirmeden görünen bloğu değiştirir. Tercih tarayıcıda saklanır.
-- **Açık ve koyu tema.** Sayfa çizilmeden önce uygulanır, yanlış temanın bir an görünmesi engellenir.
-- **Çizim galerisi.** `assets/drawings/<kategori>/` klasörüne konan görseller kategori olarak otomatik listelenir.
-- **Çerçevesiz teknoloji.** Çerçeve ve paketleyici yok: tek CSS, tek JavaScript dosyası, yalnızca RSS eklentisi.
-- **Testli yayın.** Playwright testleri GitHub Actions'ta çalışır, testler geçmeden site yayınlanmaz.
+- **Tek dosyada iki dil.** Her yazının ve projenin Türkçe ve İngilizce metni aynı Markdown dosyasında durur. Dil düğmesi adresi değiştirmeden görünen bloğu değiştirir.
+- **Açık ve koyu tema.** Sayfa çizilmeden önce uygulanır; yanlış temanın bir an görünmesi engellenir.
+- **Tipli içerik.** Projeler, yazılar ve portfolyo bölümleri Astro içerik şemalarıyla doğrulanır; eksik alan build'i durdurur.
+- **Arama ve RSS.** Yazılar Türkçe karakter farkını yok sayarak aranır; `/feed.xml` ile RSS yayınlanır.
+- **Testli yayın.** Vitest içerik testleri ve Playwright duman testleri GitHub Actions'ta çalışır; testler geçmeden yayın yapılmaz.
 
 </div>
 <div lang="en">
@@ -40,10 +39,10 @@ To publish my portfolio and writing in one place, in a structure that needs as l
 
 ## Features
 
-- **Two languages in one file.** The Turkish and English text of each page live in the same Markdown file. The language button swaps the visible block without changing the address. The choice is stored in the browser.
-- **Light and dark theme.** Applied before the first paint so the wrong theme never flashes.
-- **Drawing gallery.** Images placed in `assets/drawings/<category>/` are listed automatically, one section per folder.
-- **No frameworks.** No framework or bundler: one CSS file, one JavaScript file, only the RSS plugin.
-- **Tested deploys.** Playwright tests run in GitHub Actions, and the site is not published unless they pass.
+- **Two languages in one file.** The Turkish and English text of each project and post lives in the same Markdown file. The language button swaps the visible block without changing the address.
+- **Light and dark theme.** Applied before the first paint, so the wrong theme never flashes.
+- **Typed content.** Projects, posts and portfolio sections are validated by Astro content schemas; a missing field stops the build.
+- **Search and RSS.** Posts can be searched ignoring Turkish character differences; RSS is published at `/feed.xml`.
+- **Tested deploys.** Vitest content tests and Playwright smoke tests run in GitHub Actions; nothing is published unless they pass.
 
 </div>

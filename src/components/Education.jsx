@@ -17,13 +17,13 @@ const Education = () => {
   return (
     <section className="section" id="education" aria-labelledby="education-heading">
       <div className="container">
-        <Fade bottom distance="20px">
+        <Fade>
           <h2 id="education-heading">{getText(sections.education, language)}</h2>
         </Fade>
         <div className="education-wrapper">
           <div className="grid">
             {education.map((school, index) => (
-              <Fade bottom distance="20px" key={getText(school.title, "tr")} style={{ display: "block" }}>
+              <Fade key={index} style={{ display: "block" }}>
                 <Card
                   id={index}
                   heading={getText(school.title, language)}

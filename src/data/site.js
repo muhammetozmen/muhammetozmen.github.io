@@ -4,7 +4,7 @@ import linkedinIcon from "../images/contactIcon/linkedin.png"
 import youtubeIcon from "../images/contactIcon/youtube.svg"
 import mailIcon from "../images/contactIcon/mail.svg"
 
-export const SITE_URL = "https://mozmen.dev"
+export { SITE_URL } from "./siteUrl.js"
 
 // Gurur duyduğun projenin linkini yaz; ana sayfanın en üstünde (Öne Çıkan Proje) gösterilir.
 // Projenin front matter'ında `hero:` bloğu olmalı (bkz. src/content/projects/taret.md).
@@ -26,11 +26,11 @@ export const seo = {
   defaultImage: "/assets/img/og-card.png",
 }
 
-export const heroPrefix = { tr: "Ben bir", en: "I am a" }
+export const heroPrefix = { tr: "Ben bir", en: "I am" }
 export const heroGreeting = { tr: "Merhaba, ben", en: "Hi, I'm" }
 export const heroSpecialties = {
   tr: ["Gömülü Sistemler Mühendisi", "Yapay Zekâ Mühendisi", "Bilgisayar Mühendisi"],
-  en: ["Embedded Systems Engineer", "AI Engineer", "Computer Engineer"],
+  en: ["an embedded systems engineer", "an AI engineer", "a computer engineer"],
 }
 
 export const headerParagraph = {
@@ -47,7 +47,7 @@ export const personalNote = {
   tr: "İş dışında video oyunu oynar, film izler ve çizim yaparım. Yarışmalarda ve gönüllü programlarda yer almayı, yeni teknolojileri denemeyi severim. Çizimlerimin tamamı için",
   en: "Outside of work, I play video games, watch films and draw. I enjoy taking part in competitions and volunteer programmes, and trying out new technologies. For all my drawings,",
 }
-export const drawingsLink = { tr: "Çizimler sayfasına bakın.", en: "see the Drawings page." }
+export const drawingsLink = { tr: "Instagram'a bakın.", en: "see my Instagram." }
 
 export const cv = {
   tr: "/assets/documents/cv-tr.pdf",

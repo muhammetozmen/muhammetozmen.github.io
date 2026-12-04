@@ -1,7 +1,7 @@
 // Duman testleri: her ana sayfa yükleniyor, tek h1 var, konsolda hata yok, eski /writing adresi yönleniyor.
 import { test, expect } from "@playwright/test"
 
-const pages = ["/", "/projects/", "/projects/taret/", "/blog/", "/portfolio/", "/documents/", "/about/", "/resume/", "/drawings/"]
+const pages = ["/", "/projects/", "/projects/taret/", "/blog/", "/portfolio/", "/documents/", "/about/", "/resume/"]
 
 for (const path of pages) {
   test(`${path} yüklenir, tek h1 ve konsol hatası yok`, async ({ page }) => {

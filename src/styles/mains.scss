@@ -512,7 +512,7 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin: 2.5rem 0 1.25rem;
+  margin: 0 0 1.5rem;
   padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--border-subtle);
 
@@ -529,10 +529,10 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
   font-size: 0.92rem;
 }
 
-.entry-container { max-width: 860px; }
+.entry-container { display: block; width: 100%; max-width: 860px; }
 
 .entry-frame {
-  background: var(--bg-elevated);
+  background: var(--bg-primary);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
   padding: 2rem;
@@ -649,4 +649,143 @@ video:not([controls])::-webkit-media-controls-start-playback-button {
   text-align: left;
 
   h2, h3, h4 { text-align: left; }
+}
+
+// Sabit üst gezinme çubuğunun altında kalmak için iç sayfa üst boşluğu (ana sayfa hero'su kendi boşluğunu kullanır).
+main.inner { padding-top: 104px; }
+
+// Blog banner'ı: kart genişliğini tam kaplar, ortalı, 21:9 kırpma.
+.post-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  margin: 0;
+  border-radius: 0;
+
+  .project-media-element { object-fit: cover; object-position: center; }
+}
+
+// ---- Portfolyo düzeni: bölümler arası boşluk; şu anki iş vitrini, alttaki iki kartla aynı genişlikte.
+.portfolio-container { max-width: 900px; }
+
+.education-wrapper .hero-project-section { width: 100%; }
+.education-wrapper .grid.exp-grid-pair > * { width: calc((100% - 20px) / 2); }
+
+// Şu anki iş vitrini ile alttaki kartlar arasındaki ayraç: kart arası boşlukla (20px) aynı kalınlık.
+.exp-divider {
+  position: relative;
+  height: 20px;
+  width: 100%;
+  margin: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: var(--border-subtle);
+  }
+}
+@media (max-width: 760px) {
+  .education-wrapper .grid.exp-grid-pair > * { width: 100%; }
+}
+
+// Blog detay kapağı: çerçevenin üstünde, kırpılmadan (contain) küçültülmüş banner; alt kenarı başlığa doğru yumuşakça kaybolur.
+.entry-banner {
+  position: relative;
+  margin: -2rem -2rem 0;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  background: var(--bg-primary);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 45%;
+    background: linear-gradient(to bottom, transparent, var(--bg-primary));
+    pointer-events: none;
+  }
+
+  @media (max-width: 600px) {
+    margin: -1.25rem -1.25rem 0;
+  }
+}
+
+.entry-frame .entry-header {
+  position: relative;
+  margin-top: -3.5rem;
+}
+
+// ---- Kod blokları: temaya uygun, okunaklı; sağ üstte kopyala düğmesi.
+:root {
+  --code-bg: #f6f8fa;
+  --code-border: #d8dee4;
+}
+[data-theme="dark"] {
+  --code-bg: #161b22;
+  --code-border: #30363d;
+}
+
+.entry-content pre.astro-code {
+  background: var(--code-bg) !important;
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  padding: 1rem 1rem 1rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+// Shiki satır içi renkleri: açık temada varsayılan, koyu temada --shiki-dark değişkeni.
+[data-theme="dark"] .entry-content pre.astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+
+.code-wrap {
+  position: relative;
+  margin: 1rem 0;
+
+  .copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--code-border);
+    border-radius: 6px;
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover { color: var(--accent-blue); }
+  pre { margin: 0; }
+}
+
+.entry-frame .entry-header .post-date { margin-top: 0.75rem; }
+
+// Portfolyo: tüm bloklar tek sütunda, anasayfadaki .project-wrapper ile aynı 1.5rem aralık.
+.portfolio-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+
+  > * { margin: 0 !important; width: 100%; }
+  .section { display: block; padding: 0; min-height: 0; }
+  .container { max-width: none; padding: 0; margin: 0; }
+  .education-wrapper { max-width: none; }
+  .section-head { margin: 0; }
 }

@@ -10,6 +10,7 @@ import { getPosts, postUrl, formatDate } from "../../utils/content"
 import { getText } from "../../utils/i18n"
 
 const posts = await getPosts()
+// shortcut: tüm yazı metni sayfaya gömülü; ~50 yazı ya da 100 KB'ı geçince ayrı JSON dosyasına taşı.
 // Arama metni: gövdenin TR ve EN bloklarından HTML etiketleri silinmiş hali.
 const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
 const index = posts.map((p) => {

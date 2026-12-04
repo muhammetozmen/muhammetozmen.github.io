@@ -2,6 +2,8 @@
 
 Astro ile üretilen, iki dilli (Türkçe / İngilizce) kişisel site. Yayın adresi: `https://mozmen.dev`.
 
+Bu site, Ji Yuan (Steven) Feng'in [stevenf7/stevenf7.github.io](https://github.com/stevenf7/stevenf7.github.io) (MIT) deposundan ilham alınarak oluşturulmuştur; kodun bir kısmı o depodan uyarlanmıştır. Telif satırı için [LICENSE](LICENSE) dosyasına bakın.
+
 ## Teknoloji
 
 - Astro 5 (statik çıktı) + React adaları (`client:visible`, `client:load`)
@@ -68,7 +70,7 @@ English content.
 
 **Deneyim, eğitim, sertifika, yetenek** — `src/data/experience.js`, `education.js`, `certificates.js`, `skills.js`.
 
-**Çizimler** — sayfa şu an placeholder (`src/pages/drawings.astro`); menüde yok, footer bağlantısından açılır.
+**Çizimler** — ayrı sayfa yok; menüdeki "Çizimlerim" bağlantısı ve footer bağlantısı Instagram profiline gider (`src/data/nav.js` içindeki `url`, `src/data/site.js` içindeki `drawingsLink`).
 
 ## Placeholder'lar
 

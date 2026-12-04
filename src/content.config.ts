@@ -6,7 +6,7 @@ import { glob } from "astro/loaders"
 const bi = z.object({ tr: z.string(), en: z.string() })
 
 const projects = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
+  loader: glob({ pattern: ["*.md", "!_*.md"], base: "./src/content/projects" }), // _ ile başlayan şablonlar hariç
   schema: z.object({
     title: bi,
     summary: bi, // yalnızca kartlarda görünür
@@ -30,7 +30,7 @@ const projects = defineCollection({
 })
 
 const blog = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/blog" }),
+  loader: glob({ pattern: ["*.md", "!_*.md"], base: "./src/content/blog" }), // _ ile başlayan şablonlar hariç
   schema: z.object({
     title: bi,
     summary: bi, // yalnızca kartlarda görünür
@@ -43,13 +43,13 @@ const blog = defineCollection({
 })
 
 const portfolio = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/portfolio" }),
+  loader: glob({ pattern: ["*.md", "!_*.md"], base: "./src/content/portfolio" }), // _ ile başlayan şablonlar hariç
   schema: z.object({ title: bi, order: z.number() }),
 })
 
 // Tek seferlik sayfalar (ör. Hakkımda). Dosya: src/content/pages/<slug>.md
 const pages = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/pages" }),
+  loader: glob({ pattern: ["*.md", "!_*.md"], base: "./src/content/pages" }), // _ ile başlayan şablonlar hariç
   schema: z.object({ title: bi, description: bi }),
 })
 

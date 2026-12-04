@@ -1,26 +1,37 @@
-// Hakkımda: portre (tema başına bir görsel) ve bilgi listesi.
-.about {
-  .portrait {
-    float: right;
-    width: 180px;
-    margin: 0 0 1rem 1.5rem;
-    border-radius: 16px;
-  }
+// Hakkımda: iki sütun (portre | metin). Portre tema başına bir görsel; diğeri CSS ile gizlenir.
+.about-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  align-items: start;
 
-  dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 0.6rem 1.2rem;
-    margin-top: 1.5rem;
-
-    dt { font-weight: 700; color: var(--text-primary); }
-    dd { margin: 0; color: var(--text-secondary); }
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    justify-items: center;
   }
 }
 
-// Tema seçimine göre portre: açık temada me-light, koyuda me-dark.
-[data-theme="dark"] .about .when-light { display: none; }
-:root:not([data-theme="dark"]) .about .when-dark { display: none; }
+.about-portrait .portrait {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+}
+
+// Açık temada açık portre; koyu temada koyu portre. Sadece biri görünür.
+html[data-theme="dark"] .about-portrait .when-light { display: none; }
+html:not([data-theme="dark"]) .about-portrait .when-dark { display: none; }
+
+.about-text dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 1.2rem;
+  margin-top: 1.25rem;
+
+  dt { font-weight: 700; color: var(--text-primary); }
+  dd { margin: 0; color: var(--text-secondary); }
+}
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;

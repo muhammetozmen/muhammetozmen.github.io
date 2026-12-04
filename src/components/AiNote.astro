@@ -3,4 +3,4 @@
 import { labels } from "../data/i18n"
 const { translated = false } = Astro.props
 ---
-{translated && <p class="note" lang="en"><strong>Note:</strong> {labels.aiNote.en}</p>}
+{translated && <p class="note" lang="en"><strong>Note:</strong>{" "}{labels.aiNote.en}</p>}

@@ -30,14 +30,17 @@ const jsonLd = {
 }
 ---
 
-<BaseLayout title={d.title} description={d.summary} pathname={postUrl(post)} jsonLd={jsonLd}>
-  <section class="section pt-5">
+<BaseLayout title={d.title} description={d.summary} pathname={postUrl(post)} jsonLd={jsonLd} keywords={d.keywords.tr}>
+  <section class="section pt-0">
     <div class="container entry-container">
       <a class="back-link fade-in-section" href="/blog/">← <BilingualText text={buttons.allPosts} /></a>
       <article class="entry-frame fade-in-section">
+        {d.image && (
+          <div class="entry-banner"><img src={d.image} alt="" /></div>
+        )}
         <header class="entry-header">
-          <p class="post-date"><Icon name="calendar" size={15} /> <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></p>
           <h1><BilingualText text={d.title} /></h1>
+          <p class="post-date"><Icon name="calendar" size={15} /> <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time></p>
         </header>
         <AiNote translated={d.ai_translated} />
         <div class="entry-content">

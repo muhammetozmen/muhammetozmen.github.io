@@ -6,4 +6,5 @@ export const navItems = [
   { key: "portfolio", url: "/portfolio/" },
   { key: "documents", url: "/documents/" },
   { key: "about", url: "/about/" },
+  { key: "drawings", url: "https://www.instagram.com/the.karitha/", external: true },
 ]

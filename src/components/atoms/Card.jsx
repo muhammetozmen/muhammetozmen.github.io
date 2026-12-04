@@ -1,5 +1,6 @@
 import React from "react";
-import ViewportVideo, { isVideoFile } from "./ViewportVideo";
+import ViewportVideo from "./ViewportVideo";
+import { isVideoFile } from "../../utils/media";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { getText } from "../../utils/i18n";
 import { buttons } from "../../data/i18n";

@@ -14,7 +14,7 @@ export async function GET() {
     "Every page is bilingual (Turkish and English) at a single URL. / Her sayfa tek adreste iki dillidir (Türkçe ve İngilizce).",
     "",
     "## Pages",
-    ...navItems.map((i) => `- [${nav[i.key].en}](${SITE_URL}${i.url})`),
+    ...navItems.map((i) => `- [${nav[i.key].en}](${i.external ? i.url : SITE_URL + i.url})`),
     "",
     "## Recent writing",
     ...posts.map((p) => `- [${p.data.title.en}](${SITE_URL}${postUrl(p)}): ${p.data.summary.en}`),

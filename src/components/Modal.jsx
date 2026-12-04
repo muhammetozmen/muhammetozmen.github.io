@@ -1,5 +1,6 @@
 import React, { useEffect, useCallback, useState, useRef } from "react";
-import ViewportVideo, { isVideoFile } from "./atoms/ViewportVideo";
+import ViewportVideo from "./atoms/ViewportVideo";
+import { isVideoFile } from "../utils/media";
 import { useLanguage } from "../contexts/LanguageContext";
 import { getText } from "../utils/i18n";
 import { buttons, modal as modalText } from "../data/i18n";

@@ -3,6 +3,7 @@ import { LANGUAGE_EVENT, readLanguage } from "../utils/language"
 import { observeVideo } from "../utils/videoPlayback"
 import "./search.js"
 import "./viewer.js"
+import "./codeCopy.js"
 
 const updateLanguageAttributes = () => {
   const language = readLanguage()

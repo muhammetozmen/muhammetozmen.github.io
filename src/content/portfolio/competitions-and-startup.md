@@ -16,7 +16,7 @@ Ekibimle TÜBİTAK 1812 BİGG girişimcilik programı kapsamında yatırım taba
 ## Teknofest yarışmaları
 <p class="when">2022 – 2025 · Teknofest</p>
 
-<div class="pics"><img src="/assets/img/portfolio/teknofest.jpg" alt="" loading="lazy"><img src="/assets/img/portfolio/teknofest-stand.jpg" alt="" loading="lazy"></div>
+<div class="pics"><img src="/assets/img/portfolio/teknofest.jpg" alt="" loading="lazy"><img src="/assets/img/portfolio/teknofest-stand.jpg" alt="" loading="lazy"><img src="/assets/img/portfolio/havacilik-takim.jpg" alt="Havacılık takımı" loading="lazy"></div>
 
 - **Turizm Teknolojileri Yarışması, finalist (2022).** İskenderun Teknik Üniversitesi'ni temsilen makine öğrenmesiyle turistik yer yorumlarını analiz eden bir puanlama ve öneri sistemi geliştirdim. Yazılımı ve sunumu ben üstlendim.
 - **Esenlik, Uluslararası İHA Yarışması 2025, yarı finalist.** MAVLink protokolüyle yer istasyonu ile İHA arasındaki haberleşmeyi sağlayan arayüz yazılımını geliştirdim.
@@ -35,7 +35,7 @@ Together with my team, we passed the first phase of the investment-based startup
 ## Teknofest competitions
 <p class="when">2022 – 2025 · Teknofest</p>
 
-<div class="pics"><img src="/assets/img/portfolio/teknofest.jpg" alt="" loading="lazy"><img src="/assets/img/portfolio/teknofest-stand.jpg" alt="" loading="lazy"></div>
+<div class="pics"><img src="/assets/img/portfolio/teknofest.jpg" alt="" loading="lazy"><img src="/assets/img/portfolio/teknofest-stand.jpg" alt="" loading="lazy"><img src="/assets/img/portfolio/havacilik-takim.jpg" alt="Havacılık takımı" loading="lazy"></div>
 
 - **Tourism Technologies Competition, finalist (2022).** Representing İskenderun Technical University, I developed a machine-learning scoring and recommendation system that analyses tourist venue reviews. I took ownership of the software and the presentation.
 - **Esenlik, International UAV Competition 2025, semi-finalist.** I developed the ground station interface software handling ground station–UAV communication over MAVLink.

@@ -54,7 +54,7 @@ const titles = { tr: getText(title, "tr"), en: getText(title, "en") }
       <BackgroundIcons client:idle />
       <div class="content-wrapper">
         <Navbar client:load pathname={pathname} />
-        <main id="main-content" tabindex="-1">
+        <main id="main-content" tabindex="-1" class={pathname === "/" ? "home" : "inner"}>
           <slot />
         </main>
         <Footer />

@@ -6,8 +6,6 @@ description:
   tr: "Muhammet Özmen: gömülü sistemler ve bilgisayar mühendisi. Özgeçmiş, yetenekler ve CV."
   en: "Muhammet Özmen: embedded systems and computer engineer. Resume, skills and CV."
 ---
-<img loading="lazy" class="portrait when-light" src="/assets/img/me-light.png" alt="Muhammet Özmen">
-<img loading="lazy" class="portrait when-dark" src="/assets/img/me-dark.png" alt="Muhammet Özmen">
 <div lang="tr">
 <p>Ben Muhammet Özmen. İskenderun Teknik Üniversitesi'nde başladığım bilgisayar mühendisliği yolculuğuna <strong>gömülü sistemler ve yazılım</strong> alanında devam ediyorum. Teknolojilere hızlı uyum sağlayan, öğrenmeye açık ve problem çözme odaklı biriyim. Bir şeyler üretmekten keyif aldığım için yarışmalarda, etkinliklerde ve gönüllü programlarda yer alıyorum. Boş vakitlerimde video oyunu oynar, film izler ve çizim yaparım.</p>
 <dl>

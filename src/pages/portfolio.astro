@@ -17,25 +17,27 @@ const documentsTitle = { tr: "Belgeler", en: "Documents" }
 <BaseLayout title={nav.portfolio} description={{ tr: "Çalışma deneyimim, yarışmalar, topluluk görevlerim ve belgelerim.", en: "My work experience, competitions, community roles and documents." }} pathname="/portfolio/">
   <section class="section pt-5">
     <div class="container portfolio-container">
-      <PageHead
-        title={nav.portfolio}
-        intro={{ tr: "İş deneyimi, girişimcilik, yarışmalar, topluluk liderliği ve sertifikalar.", en: "Work experience, startup, competitions, community leadership, and certificates." }}
-      />
+      <div class="portfolio-stack">
+        <PageHead
+          title={nav.portfolio}
+          intro={{ tr: "İş deneyimi, girişimcilik, yarışmalar, topluluk liderliği ve sertifikalar.", en: "Work experience, startup, competitions, community leadership, and certificates." }}
+        />
 
-      <SectionHead icon="briefcase" title={experienceTitle} id="experience" />
-      <Experience client:visible />
+        <SectionHead icon="briefcase" title={experienceTitle} id="experience" />
+        <Experience client:visible showCurrent />
 
-      {rendered.map(({ g, Content }) => (
-        <>
-          <SectionHead icon="users" title={g.data.title} id={g.id} />
-          <div class="project-card portfolio-card fade-in-section">
-            <div class="entry-content"><Content /></div>
-          </div>
-        </>
-      ))}
+        {rendered.map(({ g, Content }) => (
+          <>
+            <SectionHead icon="users" title={g.data.title} id={g.id} />
+            <div class="project-card portfolio-card fade-in-section">
+              <div class="entry-content"><Content /></div>
+            </div>
+          </>
+        ))}
 
-      <SectionHead icon="file-text" title={documentsTitle} id="documents" />
-      <Certificates showHeading={false} id="certificates" />
+        <SectionHead icon="file-text" title={documentsTitle} id="documents" />
+        <Certificates showHeading={false} id="certificates" />
+      </div>
     </div>
   </section>
 </BaseLayout>

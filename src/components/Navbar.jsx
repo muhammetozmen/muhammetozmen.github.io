@@ -29,6 +29,8 @@ const Navbar = ({ pathname = "/" }) => {
                 <a
                   key={item.key}
                   href={item.url}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
                   className="nav-link"
                   aria-current={isActive(item.url, pathname) ? "page" : undefined}
                 >

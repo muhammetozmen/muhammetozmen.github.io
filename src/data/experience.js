@@ -6,6 +6,7 @@ import wintonBanner from "../images/institutions/winton-yazilim-banner.jpg"
 
 export const experience = [
   {
+    current: true, // Portfolyo'da büyük gösterilir (şu an çalıştığı yer)
     title: { tr: "Bahçeşehir Uğur Okulları", en: "Bahçeşehir Uğur Schools" },
     position: { tr: "Robotik Kodlama Uzman Eğitmeni", en: "Robotics and Coding Instructor" },
     date: { tr: "Ekim 2026 – günümüz", en: "October 2026 – present" },

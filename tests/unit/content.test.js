@@ -65,3 +65,23 @@ describe("arama normalizasyonu", () => {
     expect(score(post, ["nvidia", "fedora"])).toBeGreaterThan(0)
   })
 })
+
+describe("menü ve bağlantılar", () => {
+  it("her menü adresi geçerli: iç yollar / ile başlar, dış adresler http(s) ile", async () => {
+    const { navItems } = await import("../../src/data/nav.js")
+    for (const item of navItems) {
+      if (item.external) expect(item.url, item.key).toMatch(/^https:\/\//)
+      else expect(item.url, item.key).toMatch(/^\/[^/]*/)
+    }
+  })
+})
+
+describe("yazı dosyaları", () => {
+  it("blog klasöründeki her .md ya _ ile başlar ya da YYYY-MM-DD-slug.md biçimindedir", async () => {
+    const { readdirSync } = await import("node:fs")
+    for (const f of readdirSync("src/content/blog").filter((f) => f.endsWith(".md"))) {
+      if (f.startsWith("_")) continue
+      expect(f, f).toMatch(/^\d{4}-\d{2}-\d{2}-.+\.md$/)
+    }
+  })
+})
