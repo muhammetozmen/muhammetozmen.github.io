@@ -47,6 +47,10 @@
   color: #ffffff;
 }
 
+.hero-name-text {
+  white-space: nowrap; // ad soyad tek satırda kalsın
+}
+
 .hero-name {
   margin: 0;
   font-size: 3.4rem;

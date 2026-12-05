@@ -29,8 +29,8 @@ export const seo = {
 export const heroPrefix = { tr: "Ben bir", en: "I am" }
 export const heroGreeting = { tr: "Merhaba, ben", en: "Hi, I'm" }
 export const heroSpecialties = {
-  tr: ["Gömülü Sistemler Mühendisi", "Yapay Zekâ Mühendisi", "Bilgisayar Mühendisi"],
-  en: ["an embedded systems engineer", "an AI engineer", "a computer engineer"],
+  tr: ["gömülü sistemler mühendisiyim", "yapay zekâ mühendisiyim", "yazılım mühendisiyim", "otomasyon mühendisiyim", "bilgisayar mühendisiyim"],
+  en: ["an embedded systems engineer", "an AI engineer", "a software engineer", "an automation engineer", "a computer engineer"],
 }
 
 export const headerParagraph = {
